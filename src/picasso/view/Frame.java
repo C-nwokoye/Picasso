@@ -3,8 +3,10 @@ package picasso.view;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import javax.swing.JFrame;
+import javax.swing.JTextField;
 
 import picasso.model.Pixmap;
+import picasso.util.Command;
 import picasso.util.ThreadedCommand;
 import picasso.view.commands.*;
 
@@ -22,16 +24,33 @@ public class Frame extends JFrame {
 		// create GUI components
 		Canvas canvas = new Canvas(this);
 		canvas.setSize(size);
+		
+		JTextField inputField = new JTextField(25);
 
 		// add commands to test here
 		ButtonPanel commands = new ButtonPanel(canvas);
 		commands.add("Open", new Reader());
 		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, new Evaluator()));
 		commands.add("Save", new Writer());
-
+		
+		commands.add("Evaluate Input", new Command<Pixmap>() {
+			public void execute(Pixmap pic) {
+				String input = inputField.getText();
+				Evaluator eval = new Evaluator(input);
+				eval.execute(pic);
+				canvas.repaint();
+			}
+		});
+		
+		javax.swing.JPanel topBar = new javax.swing.JPanel();
 		// add our container to Frame and show it
 		getContentPane().add(canvas, BorderLayout.CENTER);
-		getContentPane().add(commands, BorderLayout.NORTH);
+		getContentPane().add(topBar, BorderLayout.NORTH);
+		
+
+		topBar.add(inputField);
+		topBar.add(commands);
+		
 		pack();
 	}
 }
