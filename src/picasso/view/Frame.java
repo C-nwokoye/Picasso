@@ -19,12 +19,12 @@ import picasso.view.commands.*;
  * @author Israel Mikkelson
  */
 @SuppressWarnings("serial")
-public class Frame extends JFrame implements ActionListener {
+public class Frame extends JFrame {
 	public Frame(Dimension size) {
 		
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 		
-		JTextField inputField = new JTextField(25);
+		JTextField inputField = new JTextField(30);
 		
 		
 
