@@ -18,6 +18,8 @@ import picasso.util.Command;
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
 	public static final double DOMAIN_MAX = 1;
+	
+	private String input;
 
 	/**
 	 * Evaluate an expression for each point in the image.
@@ -43,6 +45,17 @@ public class Evaluator implements Command<Pixmap> {
 	protected double imageToDomainScale(int value, int bounds) {
 		double range = DOMAIN_MAX - DOMAIN_MIN;
 		return ((double) value / bounds) * range + DOMAIN_MIN;
+	}
+	
+	/**
+	 * Take user expression input
+	 */
+	public Evaluator() {
+		this.input = "floor(y)";
+	}
+	
+	public Evaluator(String testInput) {
+		this.input = testInput;
 	}
 
 	/**
