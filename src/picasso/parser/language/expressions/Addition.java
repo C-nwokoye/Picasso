@@ -13,6 +13,7 @@ public class Addition extends BinaryOperator {
 		super(param1, param2);
 	}
 
+
 	/**
 	 * Evaluates this expression at the given x,y point by evaluating the addition of the two parameters
 	 * 
