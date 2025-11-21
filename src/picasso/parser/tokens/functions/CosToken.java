@@ -1,7 +1,7 @@
 package picasso.parser.tokens.functions;
 
 /**
- * Represents the cos function token
+ * Represents the cos (cosine) function token
  * 
  */
 public class CosToken extends FunctionToken {

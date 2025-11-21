@@ -9,7 +9,6 @@ import picasso.parser.tokens.Token;
 /**
  * Handles parsing the cos or "cosine function".
  * 
- *
  * @author Ethan Tai
  * 
  */
