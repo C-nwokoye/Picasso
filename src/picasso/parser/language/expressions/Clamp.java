@@ -27,11 +27,11 @@ public class Clamp extends UnaryFunction {
 	 * @return the color from evaluating the clamp of the expression's parameter
 	 */
 	@Override
-	public RGBColor evaluate(double x, double y, double min, double max) {
+	public RGBColor evaluate(double x, double y) {
 		RGBColor result = param.evaluate(x, y);
-		double red = Math.clamp(result.getRed(), min, max);
-		double green = Math.clamp(result.getGreen(), min, max);
-		double blue = Math.clamp(result.getBlue(), min, max);
+		double red = Math.clamp(result.getRed(), -1, 1);
+		double green = Math.clamp(result.getGreen(), -1, 1);
+		double blue = Math.clamp(result.getBlue(), -1, 1;
 
 		return new RGBColor(red, green, blue);
 	}
