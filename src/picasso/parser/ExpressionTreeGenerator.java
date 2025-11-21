@@ -39,14 +39,15 @@ public class ExpressionTreeGenerator {
 		if (postfix.isEmpty()) {
 			return null;
 		}
-
-		SemanticAnalyzer semAnalyzer = SemanticAnalyzer.getInstance();
+		
+		SemanticAnalyzer semAnalyzer = SemanticAnalyzer.getInstance(); // ensuring only 1 semAnalyzer
 
 		ExpressionTreeNode root = semAnalyzer.generateExpressionTree(postfix);
 
 		if (!postfix.isEmpty()) {
 			throw new ParseException("Extra operands without operators or functions");
 		}
+		
 		return root;
 	}
 
