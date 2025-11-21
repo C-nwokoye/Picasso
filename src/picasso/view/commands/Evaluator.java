@@ -68,12 +68,12 @@ public class Evaluator implements Command<Pixmap> {
 		// objects directly (as in the commented statement below).
 
 		//String test = "floor(y)";
-		String test = "x + y";
+		// String test = "x + y";
 //		String test = "cos(y)"; // can do this
 //		String test = "clamp(y)"; // can do this
 
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator(); //calling default constructor
-		return expTreeGen.makeExpression(test);
+		return expTreeGen.makeExpression(input);
 
 
 
