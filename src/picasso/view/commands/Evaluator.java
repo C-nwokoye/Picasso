@@ -68,25 +68,14 @@ public class Evaluator implements Command<Pixmap> {
 		// objects directly (as in the commented statement below).
 
 		//String test = "floor(y)";
-		String test = "ceil(x)"; // can do this
-<<<<<<< HEAD
-=======
-		//String test = "x + y";
+		String test = "x + y";
 //		String test = "cos(y)"; // can do this
 //		String test = "clamp(y)"; // can do this
->>>>>>> branch 'main' of https://github.com/WLU-CSCI209-F25/picasso-visionaries.git
-=======
->>>>>>> branch 'Nwokoye_Edits' of https://github.com/WLU-CSCI209-F25/picasso-visionaries.git
 
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator(); //calling default constructor
 		return expTreeGen.makeExpression(test);
-<<<<<<< HEAD
-=======
-		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
-		return expTreeGen.makeExpression(input);
->>>>>>> branch 'main' of https://github.com/WLU-CSCI209-F25/picasso-visionaries.git
-=======
->>>>>>> branch 'Nwokoye_Edits' of https://github.com/WLU-CSCI209-F25/picasso-visionaries.git
+
+
 
 		// return new Constant(0); // or this
 		
