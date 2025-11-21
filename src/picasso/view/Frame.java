@@ -34,10 +34,10 @@ public class Frame extends JFrame {
 		commands.add("Save", new Writer());
 		
 		commands.add("Evaluate Input", new Command<Pixmap>() {
-			public void execute(Pixmap pic) {
+			public void execute(Pixmap picture) {
 				String input = inputField.getText();
-				Evaluator eval = new Evaluator(input);
-				eval.execute(pic);
+				Evaluator expression = new Evaluator(input);
+				expression.execute(picture);
 				canvas.repaint();
 			}
 		});
