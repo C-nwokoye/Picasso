@@ -67,14 +67,9 @@ public class Evaluator implements Command<Pixmap> {
 		// generate expression trees from strings, or you can create expression
 		// objects directly (as in the commented statement below).
 
-<<<<<<< HEAD
-	//	String test = "floor(y)";
-=======
-		//String test = "floor(y)";
->>>>>>> branch 'main' of git@github.com:WLU-CSCI209-F25/picasso-visionaries.git
 		//String test = "x + y";
-		String test = "cos(y)"; // can do this
-		String test = "clamp(y)"; // can do this
+//		String test = "cos(y)"; // can do this
+//		String test = "clamp(y)"; // can do this
 
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
 		return expTreeGen.makeExpression(input);
