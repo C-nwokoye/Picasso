@@ -77,5 +77,11 @@ public class Frame extends JFrame implements ActionListener {
 		
 		pack();
 	}
+
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
 	
 }
