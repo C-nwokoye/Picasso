@@ -6,6 +6,7 @@ import java.awt.Dimension;
 import picasso.model.Pixmap;
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.language.ExpressionTreeNode;
+import picasso.parser.language.expressions.*;
 import picasso.util.Command;
 
 /**
@@ -17,6 +18,8 @@ import picasso.util.Command;
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
 	public static final double DOMAIN_MAX = 1;
+	
+	private String input;
 
 	/**
 	 * Evaluate an expression for each point in the image.
@@ -43,6 +46,17 @@ public class Evaluator implements Command<Pixmap> {
 		double range = DOMAIN_MAX - DOMAIN_MIN;
 		return ((double) value / bounds) * range + DOMAIN_MIN;
 	}
+	
+	/**
+	 * Take user expression input
+	 */
+	public Evaluator() {
+		this.input = "floor(y)";
+	}
+	
+	public Evaluator(String testInput) {
+		this.input = testInput;
+	}
 
 	/**
 	 * 
@@ -54,11 +68,16 @@ public class Evaluator implements Command<Pixmap> {
 		// objects directly (as in the commented statement below).
 
 		//String test = "floor(y)";
-		//String test = "x + y";
-		String test = "clamp(y)"; // can do this
+		// String test = "x + y";
+//		String test = "cos(y)"; // can do this
+//		String test = "clamp(y)"; // can do this
 
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator(); //calling default constructor
-		return expTreeGen.makeExpression(test);
+		return expTreeGen.makeExpression(input);
+
+
+
+		// return new Constant(0); // or this
 		
 		// return new Multiply( new X(), new Y() );
 	}

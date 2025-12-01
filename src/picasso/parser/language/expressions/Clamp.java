@@ -31,7 +31,7 @@ public class Clamp extends UnaryFunction {
 		RGBColor result = param.evaluate(x, y);
 		double red = Math.clamp(result.getRed(), -1, 1);
 		double green = Math.clamp(result.getGreen(), -1, 1);
-		double blue = Math.clamp(result.getBlue(), -1, 1;
+		double blue = Math.clamp(result.getBlue(), -1, 1);
 
 		return new RGBColor(red, green, blue);
 	}
