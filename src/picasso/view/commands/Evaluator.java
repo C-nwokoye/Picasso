@@ -6,7 +6,6 @@ import java.awt.Dimension;
 import picasso.model.Pixmap;
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.*;
 import picasso.util.Command;
 
 /**
@@ -55,12 +54,11 @@ public class Evaluator implements Command<Pixmap> {
 		// objects directly (as in the commented statement below).
 
 		//String test = "floor(y)";
-		String test = "ceil(x)"; // can do this
+		//String test = "x + y";
+		String test = "clamp(y)"; // can do this
 
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator(); //calling default constructor
 		return expTreeGen.makeExpression(test);
-
-		// return new Constant(0); // or this
 		
 		// return new Multiply( new X(), new Y() );
 	}
