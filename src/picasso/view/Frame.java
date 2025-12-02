@@ -19,12 +19,12 @@ import picasso.view.commands.*;
  * @author Israel Mikkelson
  */
 @SuppressWarnings("serial")
-public class Frame extends JFrame implements ActionListener {
+public class Frame extends JFrame {
 	public Frame(Dimension size) {
 		
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 		
-		JTextField inputField = new JTextField(25);
+		JTextField inputField = new JTextField(50);
 		
 		
 
@@ -44,7 +44,7 @@ public class Frame extends JFrame implements ActionListener {
 //		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, new Evaluator()));
 		commands.add("Save", new Writer());
 		
-		commands.add("Evaluate Input", new Command<Pixmap>() {
+		commands.add("Evaluate", new Command<Pixmap>() {
 			public void execute(Pixmap picture) {
 				String input = inputField.getText();
 				Evaluator expression = new Evaluator(input);
