@@ -16,12 +16,8 @@ public class WrapAnalyzer extends UnaryFunctionAnalyzer {
 
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
-		tokens.pop(); // Need to remove the wrap token
-		// the parameter is the next token(s) on the stack.
-		// But, it needs to be processed
-		ExpressionTreeNode paramETN = SemanticAnalyzer.getInstance().generateExpressionTree(
-				tokens);
-		return new Wrap(paramETN);
+		// method in parent class pops the top token and returns the expression tree
+		return new Wrap(super.generateExpressionTree(tokens));
 	}
 
 }

@@ -18,7 +18,11 @@ public abstract class UnaryFunctionAnalyzer implements SemanticAnalyzerInterface
 	// What would be helpful for this class to do?
 	 
 	@Override
-	public abstract ExpressionTreeNode generateExpressionTree(
-			Stack<Token> tokens);
+	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
+		tokens.pop(); // Need to remove the top token
+		// the parameter is the next token(s) on the stack.
+		// But, it needs to be processed
+		return SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
+	}
 
 }

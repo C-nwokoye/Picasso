@@ -4,6 +4,7 @@ import java.util.Stack;
 
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Cos;
+import picasso.parser.language.expressions.Wrap;
 import picasso.parser.tokens.Token;
 
 /**
@@ -12,16 +13,12 @@ import picasso.parser.tokens.Token;
  * @author Ethan Tai
  * 
  */
-public class CosAnalyzer implements SemanticAnalyzerInterface {
+public class CosAnalyzer extends UnaryFunctionAnalyzer {
 
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
-		tokens.pop(); // Remove the cos token
-		// the parameters are the next tokens on the stack.
-		// But, they need to be processed
-		ExpressionTreeNode paramETN = SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
 		
-		return new Cos(paramETN);
+		return new Cos(super.generateExpressionTree(tokens));
 	}
 
 }
