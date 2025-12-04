@@ -8,7 +8,6 @@ import javax.swing.JTextField;
 
 import picasso.model.Pixmap;
 import picasso.util.Command;
-import picasso.util.ThreadedCommand;
 import picasso.view.commands.*;
 
 /**
@@ -20,26 +19,39 @@ import picasso.view.commands.*;
  */
 @SuppressWarnings("serial")
 public class Frame extends JFrame {
+	
+	private JTextField inputField;
+	private Pixmap picture;
+	private Canvas canvas;
+	
+	private void evaluatePixmap(Pixmap Picture) {
+		try {
+			String input = inputField.getText();
+			Evaluator expression = new Evaluator(input);
+			expression.execute(picture);
+			canvas.repaint();	
+			
+		}
+		catch (Exception e) {
+			picture.read("images/bigT.jpg");
+			canvas.repaint();
+		}
+	}
+	
 	public Frame(Dimension size) {
 		
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 		
 
-		JTextField inputField = new JTextField(25);
-
-		
-		
-
 		// create GUI components
-		Canvas canvas = new Canvas(this);
+		inputField = new JTextField(50);
+		canvas = new Canvas(this);
 		canvas.setSize(size);
-		
+		picture = canvas.getPixmap();
 		
 
 		// add commands to test here
 		ButtonPanel commands = new ButtonPanel(canvas);
-		
-		Pixmap picture = canvas.getPixmap();
 		
 		
 		commands.add("Open", new Reader());
@@ -48,20 +60,14 @@ public class Frame extends JFrame {
 		
 		commands.add("Evaluate", new Command<Pixmap>() {
 			public void execute(Pixmap picture) {
-				String input = inputField.getText();
-				Evaluator expression = new Evaluator(input);
-				expression.execute(picture);
-				canvas.repaint();
+				evaluatePixmap(picture);
 					
 			}
 		});
 		
 		inputField.addActionListener(new ActionListener() {	
 			public void actionPerformed(ActionEvent e) {
-				String input = inputField.getText();
-				Evaluator expression = new Evaluator(input);
-				expression.execute(picture);
-				canvas.repaint();
+				evaluatePixmap(picture);
 						
 				}
 		
