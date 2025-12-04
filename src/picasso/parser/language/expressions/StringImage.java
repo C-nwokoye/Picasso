@@ -34,9 +34,9 @@ public class StringImage extends ExpressionTreeNode {
 		
 	}
 	
-	public static void main(String[] args) {
-		System.out.println(conversion(-1,600));
-		System.out.println(conversion(0,600));
-	}
+//	public static void main(String[] args) { for testing purposes
+//		System.out.println(conversion(-1,600));
+//		System.out.println(conversion(0,600));
+//	}
 
 }

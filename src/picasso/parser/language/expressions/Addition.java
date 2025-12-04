@@ -21,8 +21,8 @@ public class Addition extends BinaryOperator {
 	 */
 	@Override
 	public RGBColor evaluate(double x, double y) {
-		RGBColor resultA = rightTree.evaluate(x, y);
-		RGBColor resultB = leftTree.evaluate(x, y);
+		RGBColor resultA = leftTree.evaluate(x, y);
+		RGBColor resultB = rightTree.evaluate(x, y);
 		
 		double red = resultA.getRed() + resultB.getRed();
 		double green = resultA.getGreen() + resultB.getGreen();
