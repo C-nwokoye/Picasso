@@ -24,7 +24,7 @@ public class Frame extends JFrame {
 		
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 		
-		JTextField inputField = new JTextField(30);
+		JTextField inputField = new JTextField(25);
 		
 		
 
