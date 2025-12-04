@@ -30,13 +30,6 @@ public class ImageWrap extends TriArgFunction {
 		RGBColor newY = yExp.evaluate(x, y);
 		
 		return imageFile.evaluate(newX.getBlue(),newY.getBlue()); // could be any .getColor() method
-//		RGBColor resultA = rightTree.evaluate(x, y);
-//		RGBColor resultB = leftTree.evaluate(x, y);
-//				
-//		double red = resultA.getRed() - resultB.getRed();
-//		double green = resultA.getGreen() - resultB.getGreen();
-//		double blue = resultA.getBlue() - resultB.getBlue();
 
-		// return new RGBColor(red, green, blue);
 	}
 }
