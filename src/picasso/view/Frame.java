@@ -8,7 +8,7 @@ import javax.swing.JTextField;
 
 import picasso.model.Pixmap;
 import picasso.util.Command;
-import picasso.util.ThreadedCommand;
+// import picasso.util.ThreadedCommand;
 import picasso.view.commands.*;
 
 /**
@@ -78,10 +78,10 @@ public class Frame extends JFrame {
 		pack();
 	}
 
-	@Override
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
-		
-	}
+//	@Override
+//	public void actionPerformed(ActionEvent e) {
+//		// TODO Auto-generated method stub
+//		
+//	}
 	
 }
