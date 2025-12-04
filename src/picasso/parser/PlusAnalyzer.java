@@ -25,7 +25,7 @@ public class PlusAnalyzer implements SemanticAnalyzerInterface {
 				tokens);
 		ExpressionTreeNode paramETN2 = SemanticAnalyzer.getInstance().generateExpressionTree(
 				tokens);
-		return new Addition(paramETN2, paramETN1);
+		return new Addition(paramETN1, paramETN2);
 	}
 
 }

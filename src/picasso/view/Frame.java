@@ -24,7 +24,9 @@ public class Frame extends JFrame {
 		
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 		
+
 		JTextField inputField = new JTextField(25);
+
 		
 		
 
@@ -44,7 +46,7 @@ public class Frame extends JFrame {
 //		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, new Evaluator()));
 		commands.add("Save", new Writer());
 		
-		commands.add("Evaluate Input", new Command<Pixmap>() {
+		commands.add("Evaluate", new Command<Pixmap>() {
 			public void execute(Pixmap picture) {
 				String input = inputField.getText();
 				Evaluator expression = new Evaluator(input);
@@ -77,5 +79,6 @@ public class Frame extends JFrame {
 		
 		pack();
 	}
+
 	
 }
