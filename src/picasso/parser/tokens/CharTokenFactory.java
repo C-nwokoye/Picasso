@@ -1,7 +1,6 @@
 package picasso.parser.tokens;
 
 import picasso.parser.language.CharConstants;
-import picasso.parser.language.expressions.EqualToken;
 import picasso.parser.tokens.chars.*;
 import picasso.parser.tokens.operations.*;
 
@@ -37,6 +36,8 @@ public class CharTokenFactory {
 		tokenList[CharConstants.COMMA] = new CommaToken();
 		tokenList[CharConstants.PLUS] = new PlusToken();
 		tokenList[CharConstants.MINUS] = new MinusToken();
+		tokenList[CharConstants.STAR] = new StarToken();
+		// tokenList[CharConstants.QUOTE] = new QuoteToken();
 		tokenList[CharConstants.SLASH] = new DivideToken();
 		tokenList[CharConstants.EQUAL] = new EqualToken();
 		

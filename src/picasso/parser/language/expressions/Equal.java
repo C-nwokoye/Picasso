@@ -9,10 +9,8 @@ public class Equal extends BinaryOperator {
 		super(param1, param2);
 		
 		String name = param1.getName();
-		Variable leftTree = new Variable(name);
-		ExpressionTreeNode rightTree = leftTree;
 		
-		IdentifierAnalyzer.idToExpression.put(name, rightTree);
+		IdentifierAnalyzer.idToExpression.put(name, param2);
 	}
 
 	@Override
