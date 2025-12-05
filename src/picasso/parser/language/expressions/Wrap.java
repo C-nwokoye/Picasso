@@ -9,6 +9,8 @@ import picasso.parser.language.ExpressionTreeNode;
  * 
  */
 public class Wrap extends UnaryFunction {
+	
+	private double colorRange = RGBColor.COLOR_MAX - RGBColor.COLOR_MIN;
 
 	/**
 	 * Create a wrap expression tree that takes as a parameter the given expression
@@ -23,21 +25,28 @@ public class Wrap extends UnaryFunction {
 	public RGBColor evaluate(double x, double y) {
 		RGBColor result = param.evaluate(x, y);
 		double red, green, blue;
-		double colorRange = RGBColor.COLOR_MAX - RGBColor.COLOR_MIN;
 		
 		//Range for modulo equation is [-1,1)
 		//Solution was to check if result is equal to 
-		red = ((result.getRed() - RGBColor.COLOR_MIN) % colorRange + colorRange) % colorRange + RGBColor.COLOR_MIN;
-		if ((((result.getRed() - RGBColor.COLOR_MIN) % colorRange == 0)) && (result.getRed() > 0))
+		red = wrapEquation(result.getRed());
+		if (maxVerifier(result.getRed()))
 			red = RGBColor.COLOR_MAX;
-		green = ((result.getGreen() - RGBColor.COLOR_MIN) % colorRange + colorRange) % colorRange + RGBColor.COLOR_MIN;
-		if ((((result.getGreen() - RGBColor.COLOR_MIN) % colorRange == 0)) && (result.getGreen() > 0))
+		green = wrapEquation(result.getGreen());
+		if (maxVerifier(result.getGreen()))
 			green = RGBColor.COLOR_MAX;
-		blue = ((result.getBlue() - RGBColor.COLOR_MIN) % colorRange + colorRange) % colorRange + RGBColor.COLOR_MIN;
-		if ((((result.getBlue() - RGBColor.COLOR_MIN) % colorRange == 0)) && (result.getBlue() > 0))
+		blue = wrapEquation(result.getBlue());
+		if (maxVerifier(result.getBlue()))
 			blue = RGBColor.COLOR_MAX;
 
 		return new RGBColor(red, green, blue);
+	}
+	
+	private double wrapEquation(double resultColor) {
+		return ((resultColor - RGBColor.COLOR_MIN) % colorRange + colorRange) % colorRange + RGBColor.COLOR_MIN;
+	}
+	
+	private boolean maxVerifier(double resultColor) {
+		return ((((resultColor) - RGBColor.COLOR_MIN) % colorRange == 0)) && (resultColor > 0);
 	}
 
 }
