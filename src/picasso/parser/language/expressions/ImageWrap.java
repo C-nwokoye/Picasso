@@ -18,6 +18,7 @@ public class ImageWrap extends TriArgFunction {
 	 */
 	public ImageWrap(ExpressionTreeNode param1, ExpressionTreeNode param2, ExpressionTreeNode param3) {
 		super(param1, param2, param3); // param 1 should be the StringImage token
+		System.out.println(this);
 		xExp = new Wrap(xExp);
 		yExp = new Wrap(yExp);
 	}
@@ -29,6 +30,7 @@ public class ImageWrap extends TriArgFunction {
 	 */
 	@Override
 	public RGBColor evaluate(double x, double y) {
+		
 		
 		RGBColor newX = xExp.evaluate(x,y);
 		RGBColor newY = yExp.evaluate(x, y);

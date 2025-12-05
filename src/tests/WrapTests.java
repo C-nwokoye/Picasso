@@ -56,7 +56,7 @@ public class WrapTests {
 		assertEquals(new Wrap(new Y()), e);
 		
 		e = parser.makeExpression("wrap( x + y )");
-		assertEquals(new Wrap(new Addition(new Y(), new X())), e);
+		assertEquals(new Wrap(new Addition(new X(), new Y())), e);
 	}
 	
 	@Test
