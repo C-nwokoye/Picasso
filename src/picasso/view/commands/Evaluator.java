@@ -2,6 +2,7 @@ package picasso.view.commands;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import picasso.view.Frame;
 
 import picasso.model.Pixmap;
 import picasso.parser.ExpressionTreeGenerator;
@@ -19,7 +20,7 @@ public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
 	public static final double DOMAIN_MAX = 1;
 	
-	private String input;
+	private Frame userInput;
 
 	/**
 	 * Evaluate an expression for each point in the image.
@@ -50,12 +51,8 @@ public class Evaluator implements Command<Pixmap> {
 	/**
 	 * Take user expression input
 	 */
-	public Evaluator() {
-		this.input = "floor(y)";
-	}
-	
-	public Evaluator(String testInput) {
-		this.input = testInput;
+	public Evaluator(Frame userInput) {
+		this.userInput = userInput;
 	}
 
 	/**
@@ -71,9 +68,15 @@ public class Evaluator implements Command<Pixmap> {
 		// String test = "x + y";
 //		String test = "cos(y)"; // can do this
 //		String test = "clamp(y)"; // can do this
-
-		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator(); //calling default constructor
-		return expTreeGen.makeExpression(input);
+		String input = userInput.getInputField().getText();
+		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
+		ExpressionTreeNode expNode = expTreeGen.makeExpression(input);
+		
+		if (expNode == null){
+			throw new IllegalArgumentException("Invalid Expression: " + input);
+		}
+		return expNode;
+		
 
 
 

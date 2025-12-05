@@ -3,11 +3,17 @@ package picasso.view;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.event.*;
+
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.OverlayLayout;
 
 import picasso.model.Pixmap;
 import picasso.util.Command;
+import picasso.util.ThreadedCommand;
 import picasso.view.commands.*;
 
 /**
@@ -21,69 +27,75 @@ import picasso.view.commands.*;
 public class Frame extends JFrame {
 	
 	private JTextField inputField;
-	private Pixmap picture;
 	private Canvas canvas;
+	private JButton evalButton;
 	
-	private void evaluatePixmap(Pixmap Picture) {
-		try {
-			String input = inputField.getText();
-			Evaluator expression = new Evaluator(input);
-			expression.execute(picture);
-			canvas.repaint();	
+	Command<Pixmap> testEval = new Command<Pixmap>(){
+		@Override
+		public void execute(Pixmap picture) {
+		
+			try {
+				new Evaluator(Frame.this).execute(picture);
+			}
 			
+			catch (IllegalArgumentException e) {
+				picture.read("images/bigT.jpg");
+				canvas.repaint();
+				JOptionPane.showMessageDialog(Frame.this, "You have a syntax error in your equation");
+			}
+			
+			catch (RuntimeException e) {
+				e.printStackTrace();
+				throw e;
+			}
 		}
-		catch (Exception e) {
-			picture.read("images/bigT.jpg");
-			canvas.repaint();
-		}
-	}
+	};
+	
 	
 	public Frame(Dimension size) {
 		
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
-		
-
+	
 		// create GUI components
-		inputField = new JTextField(50);
+		inputField = new JTextField(35);
 		canvas = new Canvas(this);
-		canvas.setSize(size);
-		picture = canvas.getPixmap();
+		canvas.setPreferredSize(new Dimension(700,700));
+		JPanel box = new JPanel();
+		box.setLayout(new OverlayLayout(box));
+		box.add(canvas);
 		
 
 		// add commands to test here
 		ButtonPanel commands = new ButtonPanel(canvas);
 		
-		
 		commands.add("Open", new Reader());
-//		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, new Evaluator()));
 		commands.add("Save", new Writer());
+		evalButton = commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, testEval));
 		
-		commands.add("Evaluate", new Command<Pixmap>() {
-			public void execute(Pixmap picture) {
-				evaluatePixmap(picture);
-					
-			}
-		});
+
+     	inputField.addActionListener(new ActionListener() {	
+     		@Override
+			public void actionPerformed(ActionEvent e) { 
+     			evalButton.doClick();
 		
-		inputField.addActionListener(new ActionListener() {	
-			public void actionPerformed(ActionEvent e) {
-				evaluatePixmap(picture);
-						
 				}
-		
-			
-		});
+			});
 		
 		javax.swing.JPanel topBar = new javax.swing.JPanel();
 		// add our container to Frame and show it
-		getContentPane().add(canvas, BorderLayout.CENTER);
+		getContentPane().add(box, BorderLayout.CENTER);
 		getContentPane().add(topBar, BorderLayout.NORTH);
 		
+	
 
 		topBar.add(inputField);
 		topBar.add(commands);
-		
 		pack();
+		
+	}
+	
+	public JTextField getInputField() {
+		return inputField;
 	}
 
 	
