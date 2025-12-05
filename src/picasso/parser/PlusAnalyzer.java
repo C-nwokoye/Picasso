@@ -11,6 +11,7 @@ import picasso.parser.tokens.Token;
  * 
  * @author Robert C. Duvall
  * @author Sara Sprenkle
+ * @author UJ Nwokoye
  * 
  */
 public class PlusAnalyzer extends OperationAnalyzer implements SemanticAnalyzerInterface {

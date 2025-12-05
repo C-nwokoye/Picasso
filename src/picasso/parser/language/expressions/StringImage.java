@@ -7,11 +7,12 @@ import picasso.model.Pixmap;
 public class StringImage extends ExpressionTreeNode {
 	
 	Pixmap img;
+	String filename;
 	private final static int DOMAIN_MAX = 1;
 	private final static int DOMAIN_MIN = -1;
 	
 	public StringImage(String filename) {
-	
+		this.filename = filename;
 		String path = "images/" + filename;
 		img = new Pixmap(path);
 
@@ -22,6 +23,10 @@ public class StringImage extends ExpressionTreeNode {
 		double percentage = (domain-DOMAIN_MIN) / range;
 		
 		return (int) (percentage*bound);
+	}
+	
+	public String toString() {
+		return filename;
 	}
 
 	@Override

@@ -57,5 +57,6 @@ public abstract class UnaryFunction extends ExpressionTreeNode {
 		}
 		return true;
 	}
+	
 
 }

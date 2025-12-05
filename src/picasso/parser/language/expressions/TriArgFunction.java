@@ -2,14 +2,22 @@ package picasso.parser.language.expressions;
 
 import picasso.parser.language.ExpressionTreeNode;
 
+/**
+ * Abstract class used to construct three-argument functions in Picasso
+ * 
+ * @author UJ Nwokoye
+ */
 public abstract class TriArgFunction extends ExpressionTreeNode {
-	ExpressionTreeNode imageFile;
+	ExpressionTreeNode imageFile; 
 	ExpressionTreeNode xExp;
 	ExpressionTreeNode yExp;
 
 	/**
+	 * Used to construct three-argument functions in Picasso with the given parameters
 	 * 
-	 * @param param
+	 * @param imageFile the filename of the image
+	 * @param xExp the x expression (2nd argument) of the thee-argument function
+	 * @param yExp the y expression (3rd argument) of the three-argument function
 	 */
 	public TriArgFunction(ExpressionTreeNode param1, ExpressionTreeNode param2, ExpressionTreeNode param3) {
 		this.imageFile = param1;
@@ -26,7 +34,9 @@ public abstract class TriArgFunction extends ExpressionTreeNode {
 	@Override
 	public String toString() {
 		String classname = this.getClass().getName();
-		return classname.substring(classname.lastIndexOf(".") + 1) + "(" + imageFile + ", "+ xExp + ", " + yExp + ")";
+		StringImage file = (StringImage)imageFile;
+		String filename = file.toString();
+		return classname.substring(classname.lastIndexOf(".") + 1) + "('" + filename + "', "+ xExp + ", " + yExp + ")";
 	}
 	
 	@Override
@@ -52,7 +62,9 @@ public abstract class TriArgFunction extends ExpressionTreeNode {
 			return false;
 		}
 		return true;
+		
+		
 	}
-
+	
 
 }

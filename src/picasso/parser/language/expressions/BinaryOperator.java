@@ -15,7 +15,7 @@ public abstract class BinaryOperator extends ExpressionTreeNode {
 	@Override
 	public String toString() {
 		String classname = this.getClass().getName();
-		return classname.substring(classname.lastIndexOf(".") + 1) + "(" + rightTree + ", " + leftTree + ")";
+		return classname.substring(classname.lastIndexOf(".") + 1) + "(" + leftTree + ", " + rightTree + ")";
 	}
 
 	@Override
@@ -42,5 +42,7 @@ public abstract class BinaryOperator extends ExpressionTreeNode {
 		}
 		return true;
 	}
+	
+	
 
 }

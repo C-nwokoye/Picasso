@@ -6,6 +6,11 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.BinaryOperator;
 import picasso.parser.tokens.Token;
 
+/**
+ * Abstract class that that operation analyers inherit from
+ * 
+ * @author UJ Nwokoye
+ */
 public abstract class OperationAnalyzer implements SemanticAnalyzerInterface {
 
 	ExpressionTreeNode rightTree;
@@ -14,10 +19,11 @@ public abstract class OperationAnalyzer implements SemanticAnalyzerInterface {
 	BinaryOperator operation;
 	
 	/**
+	 * the method is meant to only instantiate leftTree and rightTree for child classes to access.
+	 * Method should be overriden by all child classes to change the return value.
 	 * 
 	 * @param tokens
-	 * @return
-	 * @see picasso.parser.SemanticAnalyzerInterface#generateExpressionTree(java.util.Stack)
+	 * @return null
 	 */
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {

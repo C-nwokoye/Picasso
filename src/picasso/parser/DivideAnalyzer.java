@@ -6,6 +6,11 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Division;
 import picasso.parser.tokens.Token;
 
+/**
+ * Handles parsing the divide (or division) operation
+ * 
+ * @author UJ Nwokoye
+ */
 public class DivideAnalyzer extends OperationAnalyzer implements SemanticAnalyzerInterface {
 
 	@Override
