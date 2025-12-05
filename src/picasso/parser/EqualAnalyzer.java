@@ -4,10 +4,10 @@ import java.util.Stack;
 
 import picasso.parser.language.expressions.Variable;
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.Equals;
+import picasso.parser.language.expressions.Equal;
 import picasso.parser.tokens.Token;
 
-public class EqualsAnalyzer implements SemanticAnalyzerInterface {
+public class EqualAnalyzer implements SemanticAnalyzerInterface {
 
     @Override
     public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
@@ -23,6 +23,6 @@ public class EqualsAnalyzer implements SemanticAnalyzerInterface {
         
         Variable leftSideOfTree = (Variable) leftETN;
         
-        return new Equals(leftSideOfTree, rightSideOfTree);
+        return new Equal(leftSideOfTree, rightSideOfTree);
     }
 }
