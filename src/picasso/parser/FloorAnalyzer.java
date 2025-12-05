@@ -16,7 +16,7 @@ public class FloorAnalyzer extends UnaryFunctionAnalyzer {
 
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
-		// method in Unary function pops the token and 
+		// method in Unary function pops the token 
 		return new Floor(super.generateExpressionTree(tokens));
 	}
 

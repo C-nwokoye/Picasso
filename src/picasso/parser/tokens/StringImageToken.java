@@ -14,6 +14,10 @@ public class StringImageToken extends Token {
 		return filename;
 	}
 	
+	public String toString() {
+		return filename;
+	}
+	
 	@Override
 	public boolean isConstant() {
 		return false;

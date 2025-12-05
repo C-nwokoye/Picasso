@@ -6,17 +6,17 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Subtraction;
 import picasso.parser.tokens.Token;
 
-
-public class MinusAnalyzer implements SemanticAnalyzerInterface {
+/**
+ * Handles parsing the minus (or Subtraction) operation
+ * 
+ * @author UJ Nwokoye
+ */
+public class MinusAnalyzer extends OperationAnalyzer implements SemanticAnalyzerInterface {
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
-		tokens.pop(); // Remove the minus token
+		super.generateExpressionTree(tokens); // return a null value, used to instantiate leftTree and rightTree
 		
-		ExpressionTreeNode paramETN1 = SemanticAnalyzer.getInstance().generateExpressionTree(
-				tokens);
-		ExpressionTreeNode paramETN2 = SemanticAnalyzer.getInstance().generateExpressionTree(
-				tokens);
-		return new Subtraction(paramETN1, paramETN2); 
+		return new Subtraction(leftTree, rightTree);
 	}
 
 }

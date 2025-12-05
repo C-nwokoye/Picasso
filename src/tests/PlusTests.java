@@ -75,7 +75,7 @@ public class PlusTests {
 	}
 	
 	@Test
-	public void floorFunctionTests() {
+	public void plusFunctionTests() {
 		ExpressionTreeNode a = parser.makeExpression("x + y");
 		assertEquals(new Addition(new X(), new Y()), a);
 
