@@ -8,18 +8,19 @@ import picasso.util.FileCommand;
  * Open the chosen image file and display in the Pixmap target.
  * 
  * @author Robert C Duvall
+ * @author Edison Dokken
  */
 public class Reader extends FileCommand<Pixmap> {
 
 	/**
-	 * Creates a Reader object, which prompts users for image files to open
+	 * Creates a Reader object, which prompts users for files to open
 	 */
 	public Reader() {
 		super(JFileChooser.OPEN_DIALOG);
 	}
 
 	/**
-	 * Displays the image file on the given target.
+	 * Verifies type of file, and sends to appropriate static method
 	 */
 	public void execute(Pixmap target) {
 		String fileName = getFileName();
