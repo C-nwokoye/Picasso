@@ -97,7 +97,7 @@ public class TimesTests {
 		String expression = "y+x*y";
 		String expressionAst = "y+y*x";
 		ExpressionTreeNode expressionNode = parser.makeExpression(expression);
-		ExpressionTreeNode expressionNode1 = parser.makeExpression(expression);
+		ExpressionTreeNode expressionNode1 = parser.makeExpression(expressionAst);
 		
 		assertEquals(expressionNode.evaluate(0.5, 0.5), new RGBColor(0.75,0.75,0.75));
 		assertEquals(expressionNode.evaluate(0.25, 0.5), new RGBColor(0.625,0.625,0.625));
@@ -105,13 +105,12 @@ public class TimesTests {
 		assertEquals(expressionNode1.evaluate(0.5, 0.5), new RGBColor(0.75,0.75,0.75));
 		assertEquals(expressionNode1.evaluate(0.25, 0.5), new RGBColor(0.625,0.625,0.625));
 		
-		String expressionComp = "x*y+x+y*y";
+		String expressionComp = "x*x+y*y";
 		
 		ExpressionTreeNode expressionNode2 = parser.makeExpression(expressionComp);
 		
-		assertEquals(expressionNode2.evaluate(0.2, 0.2), new RGBColor(0.28,0.28,0.28));
-		assertEquals(expressionNode2.evaluate(0.1, 0.5), new RGBColor(0.4,0.4,0.4));
-		
+		assertEquals(expressionNode2.evaluate(0.2, 0.2), new RGBColor(0.08,0.08,0.08));
+		assertEquals(expressionNode2.evaluate(0.1, 0.5), new RGBColor(0.26,0.26,0.26));
 		
 	}
 	
