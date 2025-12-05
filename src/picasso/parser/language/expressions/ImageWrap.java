@@ -30,6 +30,7 @@ public class ImageWrap extends TriArgFunction {
 	@Override
 	public RGBColor evaluate(double x, double y) {
 		
+		
 		RGBColor newX = xExp.evaluate(x,y);
 		RGBColor newY = yExp.evaluate(x, y);
 		

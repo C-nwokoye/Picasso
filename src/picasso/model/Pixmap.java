@@ -205,7 +205,7 @@ public class Pixmap {
 		myImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
 		mySize = new Dimension(width, height);
 		for( int i=0; i < width; i++ ) {
-			for(int j=0; j<width; j++ ) {
+			for(int j=0; j<height; j++ ) {
 				setColor(i, j, color);
 			}
 		}

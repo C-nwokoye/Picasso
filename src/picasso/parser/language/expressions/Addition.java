@@ -9,8 +9,8 @@ public class Addition extends BinaryOperator {
 	 * @param param1 left subtree of the expression tree
 	 * @param param2 right rubtree of the expression tree
 	 */
-	public Addition(ExpressionTreeNode param1, ExpressionTreeNode param2) {
-		super(param1, param2);
+	public Addition(ExpressionTreeNode leftTree, ExpressionTreeNode rightTree) {
+		super(leftTree, rightTree);
 	}
 
 
