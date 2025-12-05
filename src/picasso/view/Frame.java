@@ -43,6 +43,7 @@ public class Frame extends JFrame {
 			
 			catch (IllegalArgumentException e) {
 				picture.read("images/bigT.jpg");
+				picture.setSize(canvas.getWidth(), canvas.getHeight());
 				canvas.repaint();
 				JOptionPane.showMessageDialog(Frame.this, "You have a syntax error in your equation.\n" +
 				"Don't worry friend, tERRORy Crews is here to help.");
@@ -50,6 +51,7 @@ public class Frame extends JFrame {
 			
 			catch (ParseException e) {
 				picture.read("images/bigT.jpg");
+				picture.setSize(canvas.getWidth(), canvas.getHeight());
 				canvas.repaint();
 				JOptionPane.showMessageDialog(Frame.this, "'Whoopsy! Looks like a Parse Exception my friend!'\n" +
 				"Double check that your expression is complete ʕ •ᴥ•ʔ\n" +
@@ -75,6 +77,7 @@ public class Frame extends JFrame {
 			}
 			catch (Exception e) {
 				picture.read("images/bigT.jpg");
+				picture.setSize(canvas.getWidth(), canvas.getHeight());
 				canvas.repaint();
 				JOptionPane.showMessageDialog(Frame.this, "Oops! Looks like you selected the wrong file type!\n" +
 				"Try Again!\n" +
