@@ -14,6 +14,7 @@ import javax.swing.OverlayLayout;
 import picasso.model.Pixmap;
 import picasso.util.Command;
 import picasso.util.ThreadedCommand;
+// import picasso.util.ThreadedCommand;
 import picasso.view.commands.*;
 
 /**
@@ -97,6 +98,4 @@ public class Frame extends JFrame {
 	public JTextField getInputField() {
 		return inputField;
 	}
-
-	
 }

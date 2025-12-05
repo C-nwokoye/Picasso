@@ -1,7 +1,6 @@
 package picasso.view.commands;
 
 import javax.swing.JFileChooser;
-
 import picasso.model.Pixmap;
 import picasso.util.FileCommand;
 
@@ -24,8 +23,14 @@ public class Reader extends FileCommand<Pixmap> {
 	 */
 	public void execute(Pixmap target) {
 		String fileName = getFileName();
+		
 		if (fileName != null) {
-			target.read(fileName);
+			String fileType = fileName.substring(fileName.length() - 4);
+			if (fileType.equals(".txt") || fileType.equals(".exp")) {
+				ExpressionReader.execute(target, fileName);
+			}
+			else
+				ImageReader.execute(target, fileName);
 		}
 	}
 }

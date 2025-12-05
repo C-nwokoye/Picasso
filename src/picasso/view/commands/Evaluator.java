@@ -21,6 +21,7 @@ public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MAX = 1;
 	
 	private Frame userInput;
+	private String input;
 
 	/**
 	 * Evaluate an expression for each point in the image.
@@ -54,6 +55,10 @@ public class Evaluator implements Command<Pixmap> {
 	public Evaluator(Frame userInput) {
 		this.userInput = userInput;
 	}
+	
+	public Evaluator(String input) {
+		this.input = input;
+	}
 
 	/**
 	 * 
@@ -68,9 +73,15 @@ public class Evaluator implements Command<Pixmap> {
 		// String test = "x + y";
 //		String test = "cos(y)"; // can do this
 //		String test = "clamp(y)"; // can do this
-		String input = userInput.getInputField().getText();
+		String usedExpression;
+		if (userInput != null) {
+			usedExpression = userInput.getInputField().getText();
+		} else {
+			usedExpression = input;
+		}
+		
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
-		ExpressionTreeNode expNode = expTreeGen.makeExpression(input);
+		ExpressionTreeNode expNode = expTreeGen.makeExpression(usedExpression);
 		
 		if (expNode == null){
 			throw new IllegalArgumentException("Invalid Expression: " + input);

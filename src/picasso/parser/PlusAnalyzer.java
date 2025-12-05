@@ -11,21 +11,16 @@ import picasso.parser.tokens.Token;
  * 
  * @author Robert C. Duvall
  * @author Sara Sprenkle
+ * @author UJ Nwokoye
  * 
  */
-public class PlusAnalyzer implements SemanticAnalyzerInterface {
-
+public class PlusAnalyzer extends OperationAnalyzer implements SemanticAnalyzerInterface {
+	
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
-		tokens.pop(); // Remove the plus token
-		// the parameters are the next tokens on the stack.
-		// But, they need to be processed
-		// TODO: Need to finish.
-		ExpressionTreeNode paramETN1 = SemanticAnalyzer.getInstance().generateExpressionTree(
-				tokens);
-		ExpressionTreeNode paramETN2 = SemanticAnalyzer.getInstance().generateExpressionTree(
-				tokens);
-		return new Addition(paramETN1, paramETN2);
+		super.generateExpressionTree(tokens); // return a null value, used to instantiate leftTree and rightTree
+		
+		return new Addition(leftTree, rightTree);
 	}
 
 }

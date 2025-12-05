@@ -64,6 +64,9 @@ public class ExpressionTreeGeneratorTests {
 		assertEquals(new Addition(new RGBColor(1, .3, -1), new Y()), e);
 
 		e = parser.makeExpression("x + y + [ -.51, 0, 1]");
+		ExpressionTreeNode ETN = new Addition(new Addition(new X(), new Y()), new RGBColor(-.51, 0, 1));
+		System.out.println(ETN);
+		System.out.println(e);
 		assertEquals(new Addition(new Addition(new X(), new Y()), new RGBColor(-.51, 0, 1)), e);
 	}
 
