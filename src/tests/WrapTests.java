@@ -1,6 +1,7 @@
 package tests;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import java.util.List;
 
@@ -11,6 +12,8 @@ import org.junit.jupiter.api.Test;
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
+import picasso.parser.language.expressions.Addition;
+import picasso.parser.language.expressions.Floor;
 import picasso.parser.language.expressions.RGBColor;
 import picasso.parser.language.expressions.Wrap;
 import picasso.parser.language.expressions.X;
@@ -48,6 +51,15 @@ public class WrapTests {
 	}
 	
 	@Test
+	public void wrapFunctionTests() {
+		ExpressionTreeNode e = parser.makeExpression("wrap( y )");
+		assertEquals(new Wrap(new Y()), e);
+		
+		e = parser.makeExpression("wrap( x + y )");
+		assertEquals(new Wrap(new Addition(new Y(), new X())), e);
+	}
+	
+	@Test
 	public void testTokenizeBasicFunctionExpression() {
 		String expression = "wrap(x)";
 		List<Token> tokens = tokenizer.parseTokens(expression);
@@ -55,6 +67,27 @@ public class WrapTests {
 		assertEquals(new LeftParenToken(), tokens.get(1));
 		assertEquals(new IdentifierToken("x"), tokens.get(2));
 		assertEquals(new RightParenToken(), tokens.get(3));
+	}
+	
+	@Test
+	public void testEquals() {
+		ExpressionTreeNode wrap = new Wrap(new Y());
+		ExpressionTreeNode wrapSame = new Wrap(new Y());
+		ExpressionTreeNode wrapDifferent = new Wrap(new X());
+		ExpressionTreeNode floor = new Floor(new Y());
+
+		assertEquals(wrap, wrap);
+		assertEquals(wrapSame, wrap);
+
+		assertNotEquals(wrap, wrapDifferent);
+		assertNotEquals(wrapDifferent, wrapSame);
+		
+		assertNotEquals(wrap, floor);
+		assertNotEquals(wrapSame, floor);
+		assertNotEquals(wrapDifferent, floor);
+
+		// should have some more tests, e.g., that another unary function doesn't equal
+		// Floor
 	}
 	
 	@Test
