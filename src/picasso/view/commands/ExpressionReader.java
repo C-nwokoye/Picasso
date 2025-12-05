@@ -5,6 +5,7 @@ import java.io.FileReader;
 import java.io.IOException;
 
 import picasso.model.Pixmap;
+import picasso.parser.ParseException;
 
 public class ExpressionReader extends Reader {
 	
@@ -16,10 +17,16 @@ public class ExpressionReader extends Reader {
 				input = reader.readLine();
 			reader.close();
 			Evaluator expression = new Evaluator(input);
-			expression.execute(target);	
+			
+			try {
+				expression.execute(target);	
+			}
+			catch (ParseException e) {
+				System.err.print("Could not parse, check expression to make sure it's valid");
+			}
 		}
 		catch (IOException e) {
-			System.err.print("Incorrect File Type. Must be .txt or .exp");
+			System.err.print("Could not read expression from file");
 		}
 	}
 
