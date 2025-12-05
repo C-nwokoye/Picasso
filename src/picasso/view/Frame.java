@@ -31,6 +31,7 @@ public class Frame extends JFrame {
 	private Canvas canvas;
 	private JButton evalButton;
 	
+	// Catches thrown exceptions to display to the user, more to be implemented as progression continues
 	Command<Pixmap> testEval = new Command<Pixmap>(){
 		@Override
 		public void execute(Pixmap picture) {
@@ -53,7 +54,7 @@ public class Frame extends JFrame {
 		}
 	};
 	
-	
+	// Creates Gui for displaying images, canvas is a fixed square with buttons on top
 	public Frame(Dimension size) {
 		
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -96,6 +97,7 @@ public class Frame extends JFrame {
 		
 	}
 	
+	// Getter method
 	public JTextField getInputField() {
 		return inputField;
 	}

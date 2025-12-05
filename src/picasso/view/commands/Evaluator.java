@@ -52,10 +52,11 @@ public class Evaluator implements Command<Pixmap> {
 	/**
 	 * Take user expression input
 	 */
+	// Evaluator for gui expressions
 	public Evaluator(Frame userInput) {
 		this.userInput = userInput;
 	}
-	
+	// Evaluator for reading image files
 	public Evaluator(String input) {
 		this.input = input;
 	}
