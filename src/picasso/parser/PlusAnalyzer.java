@@ -21,11 +21,11 @@ public class PlusAnalyzer implements SemanticAnalyzerInterface {
 		// the parameters are the next tokens on the stack.
 		// But, they need to be processed
 		// TODO: Need to finish.
-		ExpressionTreeNode paramETN1 = SemanticAnalyzer.getInstance().generateExpressionTree(
+		ExpressionTreeNode rightSideOfTree = SemanticAnalyzer.getInstance().generateExpressionTree(
 				tokens);
-		ExpressionTreeNode paramETN2 = SemanticAnalyzer.getInstance().generateExpressionTree(
+		ExpressionTreeNode leftSideOfTree = SemanticAnalyzer.getInstance().generateExpressionTree(
 				tokens);
-		return new Addition(paramETN2, paramETN1);
+		return new Addition(leftSideOfTree, rightSideOfTree);
 	}
 
 }
