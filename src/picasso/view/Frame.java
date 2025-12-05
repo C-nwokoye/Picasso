@@ -12,6 +12,7 @@ import javax.swing.JTextField;
 import javax.swing.OverlayLayout;
 
 import picasso.model.Pixmap;
+import picasso.parser.ParseException;
 import picasso.util.Command;
 import picasso.util.ThreadedCommand;
 // import picasso.util.ThreadedCommand;
@@ -47,6 +48,32 @@ public class Frame extends JFrame {
 				"Don't worry friend, tERRORy Crews is here to help.");
 			}
 			
+			catch (ParseException e) {
+				picture.read("images/bigT.jpg");
+				canvas.repaint();
+				JOptionPane.showMessageDialog(Frame.this, "'Whoopsy! Looks like a Parse Exception my friend!'\n" +
+				"Double check that your expression is complete ʕ •ᴥ•ʔ\n" +
+				"No need to thank me, tERRORy Crews is here to help!"
+
+				);
+			}
+			
+			catch(NullPointerException e) {
+				picture.read("images/bigT.jpg");
+				canvas.repaint();
+				JOptionPane.showMessageDialog(Frame.this, "Woahhhh. Hold it there partner.\n" +
+				"Looks like you chose the wrong file....\n" +
+				"You're lucky I caught that NullPointerException before things got real bad.");
+			}
+		/*	
+			catch (IOException e) {
+				picture.read("images/bigT.jpg");
+				canvas.repaint();
+				JOptionPane.showMessageDialog(Frame.this, "Oops! Looks like you selected the wrong file type!\n" +
+				"Try Again!\n" +
+				"tERRORy Crews at your service!");
+			}
+		*/	
 			
 			catch (RuntimeException e) {
 				e.printStackTrace();
