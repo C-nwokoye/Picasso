@@ -39,6 +39,7 @@ public class CharTokenFactory {
 		tokenList[CharConstants.STAR] = new StarToken();
 		// tokenList[CharConstants.QUOTE] = new QuoteToken();
 		tokenList[CharConstants.SLASH] = new DivideToken();
+		tokenList[CharConstants.EQUAL] = new EqualToken();
 		
 
 		// TODO: What other tokens should be in here?

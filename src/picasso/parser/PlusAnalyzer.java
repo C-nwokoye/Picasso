@@ -19,7 +19,6 @@ public class PlusAnalyzer extends OperationAnalyzer implements SemanticAnalyzerI
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
 		super.generateExpressionTree(tokens); // return a null value, used to instantiate leftTree and rightTree
-		
 		return new Addition(leftTree, rightTree);
 	}
 
