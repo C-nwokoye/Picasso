@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
+import picasso.parser.language.expressions.Addition;
 import picasso.parser.language.expressions.Floor;
 import picasso.parser.language.expressions.RGBColor;
 import picasso.parser.language.expressions.Wrap;
@@ -47,6 +48,15 @@ public class WrapTests {
 	public void testToString() {
 		ExpressionTreeNode wrap = new Wrap(new Y());
 		assertEquals("Wrap(y)", wrap.toString());
+	}
+	
+	@Test
+	public void wrapFunctionTests() {
+		ExpressionTreeNode e = parser.makeExpression("wrap( y )");
+		assertEquals(new Wrap(new Y()), e);
+		
+		e = parser.makeExpression("wrap( x + y )");
+		assertEquals(new Wrap(new Addition(new Y(), new X())), e);
 	}
 	
 	@Test
