@@ -59,6 +59,7 @@ public class EqualTests {
         
         assertEquals(expression2, saved);
     }
+    
     @Test
     public void testMultipleVariables() {
         // Gives the expression a variable
@@ -73,6 +74,7 @@ public class EqualTests {
 
         assertEquals(expression, saved);
     }
+    
     @Test
     public void testVariableGetName() {
         Variable name = new Variable("test");
