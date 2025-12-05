@@ -39,7 +39,7 @@ public class ExpressionTreeGenerator {
 		if (postfix.isEmpty()) {
 			return null;
 		}
-		
+
 		SemanticAnalyzer semAnalyzer = SemanticAnalyzer.getInstance(); // ensuring only 1 semAnalyzer
 
 		ExpressionTreeNode root = semAnalyzer.generateExpressionTree(postfix);
@@ -47,7 +47,7 @@ public class ExpressionTreeGenerator {
 		if (!postfix.isEmpty()) {
 			throw new ParseException("Extra operands without operators or functions");
 		}
-		
+
 		return root;
 	}
 
@@ -156,6 +156,8 @@ public class ExpressionTreeGenerator {
 					postfixResult.push(operators.pop());
 				}
 
+			} else if (token instanceof StringImageToken) {
+				postfixResult.push(token);
 			} else {
 				System.out.println("ERROR: No match: " + token);
 			}

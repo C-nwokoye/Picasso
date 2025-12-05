@@ -4,18 +4,18 @@ import picasso.parser.language.ExpressionTreeNode;
 
 public abstract class BinaryOperator extends ExpressionTreeNode {
 	
-	ExpressionTreeNode param1;
-	ExpressionTreeNode param2;
+	ExpressionTreeNode leftTree;
+	ExpressionTreeNode rightTree;
 	
 	public BinaryOperator(ExpressionTreeNode param1, ExpressionTreeNode param2) {
-		this.param1 = param1;
-		this.param2 = param2;
+		this.leftTree = param1;
+		this.rightTree = param2;
 	}
 	
 	@Override
 	public String toString() {
 		String classname = this.getClass().getName();
-		return classname.substring(classname.lastIndexOf(".") + 1) + "(" + param1 + ", " + param2 + ")";
+		return classname.substring(classname.lastIndexOf(".") + 1) + "(" + leftTree + ", " + rightTree + ")";
 	}
 
 	@Override
@@ -37,10 +37,12 @@ public abstract class BinaryOperator extends ExpressionTreeNode {
 		BinaryOperator bf = (BinaryOperator) o;
 
 		// check if their parameters are equal
-		if ((!this.param1.equals(bf.param1)) || (!this.param2.equals(bf.param2))) {
+		if ((!this.rightTree.equals(bf.rightTree)) || (!this.leftTree.equals(bf.leftTree))) {
 			return false;
 		}
 		return true;
 	}
+	
+	
 
 }
