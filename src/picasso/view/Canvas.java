@@ -54,7 +54,7 @@ public class Canvas extends JPanel {
 		if (!myPixmap.getSize().equals(getSize())) {
 			setSize(myPixmap.getSize());
 			myContainer.setTitle(myPixmap.getName());
-			myContainer.pack();
+//			myContainer.pack();
 		}
 		repaint();
 	}

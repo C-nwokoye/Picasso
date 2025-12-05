@@ -45,6 +45,7 @@ public class Frame extends JFrame {
 				JOptionPane.showMessageDialog(Frame.this, "You have a syntax error in your equation");
 			}
 			
+			
 			catch (RuntimeException e) {
 				e.printStackTrace();
 				throw e;
