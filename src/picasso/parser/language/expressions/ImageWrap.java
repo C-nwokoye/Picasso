@@ -18,7 +18,6 @@ public class ImageWrap extends TriArgFunction {
 	 */
 	public ImageWrap(ExpressionTreeNode param1, ExpressionTreeNode param2, ExpressionTreeNode param3) {
 		super(param1, param2, param3); // param 1 should be the StringImage token
-		System.out.println(this);
 		xExp = new Wrap(xExp);
 		yExp = new Wrap(yExp);
 	}
