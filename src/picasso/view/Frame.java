@@ -43,7 +43,8 @@ public class Frame extends JFrame {
 			catch (IllegalArgumentException e) {
 				picture.read("images/bigT.jpg");
 				canvas.repaint();
-				JOptionPane.showMessageDialog(Frame.this, "You have a syntax error in your equation");
+				JOptionPane.showMessageDialog(Frame.this, "You have a syntax error in your equation.\n" +
+				"Don't worry friend, tERRORy Crews is here to help.");
 			}
 			
 			
