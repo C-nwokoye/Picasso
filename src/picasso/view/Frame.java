@@ -58,22 +58,6 @@ public class Frame extends JFrame {
 				);
 			}
 			
-			catch(NullPointerException e) {
-				picture.read("images/bigT.jpg");
-				canvas.repaint();
-				JOptionPane.showMessageDialog(Frame.this, "Woahhhh. Hold it there partner.\n" +
-				"Looks like you chose the wrong file....\n" +
-				"You're lucky I caught that NullPointerException before things got real bad.");
-			}
-		/*	
-			catch (IOException e) {
-				picture.read("images/bigT.jpg");
-				canvas.repaint();
-				JOptionPane.showMessageDialog(Frame.this, "Oops! Looks like you selected the wrong file type!\n" +
-				"Try Again!\n" +
-				"tERRORy Crews at your service!");
-			}
-		*/	
 			
 			catch (RuntimeException e) {
 				e.printStackTrace();
@@ -82,6 +66,24 @@ public class Frame extends JFrame {
 		}
 	};
 	
+	Command<Pixmap> testOpen = new Command<Pixmap>(){
+		@Override
+		public void execute(Pixmap picture) {
+		
+			try {
+				new Reader().execute(picture);
+			}
+			catch (Exception e) {
+				picture.read("images/bigT.jpg");
+				canvas.repaint();
+				JOptionPane.showMessageDialog(Frame.this, "Oops! Looks like you selected the wrong file type!\n" +
+				"Try Again!\n" +
+				"tERRORy Crews at your service!");
+			}
+			
+		}
+		
+	};
 	// Creates Gui for displaying images, canvas is a fixed square with buttons on top
 	public Frame(Dimension size) {
 		
@@ -99,7 +101,7 @@ public class Frame extends JFrame {
 		// add commands to test here
 		ButtonPanel commands = new ButtonPanel(canvas);
 		
-		commands.add("Open", new Reader());
+		commands.add("Open", new ThreadedCommand<Pixmap>(canvas, testOpen));
 		commands.add("Save", new Writer());
 		evalButton = commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, testEval));
 		
