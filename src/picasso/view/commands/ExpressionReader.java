@@ -22,11 +22,11 @@ public class ExpressionReader extends Reader {
 				expression.execute(target);	
 			}
 			catch (ParseException e) {
-				System.err.print("Could not parse, check expression to make sure it's valid");
+				throw new ParseException("Could not parse, check expression to make sure it's valid");
 			}
 		}
 		catch (IOException e) {
-			System.err.print("Could not read expression from file");
+			throw new ParseException("Could not read expression from file");
 		}
 	}
 

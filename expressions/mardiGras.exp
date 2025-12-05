@@ -1,0 +1,1 @@
+wrap(clamp(cos(x - y) + wrap(x + y)) - [-.4, .181737, 1] + cos(x + y)) 
