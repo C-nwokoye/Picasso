@@ -5,7 +5,7 @@ import picasso.parser.language.ExpressionTreeNode;
 public class Division extends BinaryOperator {
 
 	/**
-	 * Create a subtraction expression tree that takes as parameters the two given expressions
+	 * Create a Division expression tree that takes as parameters the two given expressions
 	 * 
 	 * @param param1 left subtree of the expression tree
 	 * @param param2 right subtree of the expression tree

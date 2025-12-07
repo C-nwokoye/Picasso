@@ -2,6 +2,8 @@ package picasso.parser.language.expressions;
 
 import picasso.parser.language.ExpressionTreeNode;
 
+import java.io.File;
+import java.io.FileNotFoundException;
 
 import picasso.model.Pixmap;
 
@@ -24,11 +26,19 @@ public class StringImage extends ExpressionTreeNode {
 	 * @throws FileNotFoundException if the given image file is not present in the set directory
 	 * @param filename the name of the image file to be accessed
 	 */
-	public StringImage(String filename) {
+	public StringImage(String filename) throws FileNotFoundException {
 		this.filename = filename;
 		String path = DIRECTORY + filename;
+		
+		if (!(new File(path).exists())){
+			throw new FileNotFoundException("the passed file does not exist within the " + DIRECTORY + " directory");
+		}
 		img = new Pixmap(path);
-
+	}
+	
+	public StringImage() {
+		filename = "";
+		img = new Pixmap(); // default image, 300 x 300 pixels, black
 	}
 	
 	/**
