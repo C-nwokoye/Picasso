@@ -1,5 +1,6 @@
 package picasso.parser.language.expressions;
 
+import picasso.parser.language.CharConstants;
 import picasso.parser.language.ExpressionTreeNode;
 
 public class Addition extends BinaryOperator {
@@ -9,11 +10,10 @@ public class Addition extends BinaryOperator {
 	 * @param param1 left subtree of the expression tree
 	 * @param param2 right rubtree of the expression tree
 	 */
-	public Addition(ExpressionTreeNode param1, ExpressionTreeNode param2) {
-		super(param1, param2);
+	public Addition(ExpressionTreeNode leftTree, ExpressionTreeNode rightTree) {
+		super(leftTree, rightTree);
 	}
-
-
+	
 	/**
 	 * Evaluates this expression at the given x,y point by evaluating the addition of the two parameters
 	 * 
@@ -29,6 +29,14 @@ public class Addition extends BinaryOperator {
 		double blue = resultA.getBlue() + resultB.getBlue();
 
 		return new RGBColor(red, green, blue);
+	}
+
+	/**
+	 * Helper method for toString method
+	 */
+	@Override
+	protected char getSign() {
+		return CharConstants.PLUS;
 	}
 
 }

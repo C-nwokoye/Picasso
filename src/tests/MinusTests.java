@@ -66,7 +66,7 @@ public class MinusTests {
 	}
 	
 	@Test
-	public void floorFunctionTests() {
+	public void minusFunctionTests() {
 		ExpressionTreeNode a = parser.makeExpression("x - y");
 		assertEquals(new Subtraction(new X(), new Y()), a);
 

@@ -37,12 +37,12 @@ public class CharTokenFactory {
 		tokenList[CharConstants.PLUS] = new PlusToken();
 		tokenList[CharConstants.MINUS] = new MinusToken();
 		tokenList[CharConstants.STAR] = new StarToken();
-		// tokenList[CharConstants.QUOTE] = new QuoteToken();
 		tokenList[CharConstants.SLASH] = new DivideToken();
-		
+		tokenList[CharConstants.EQUAL] = new EqualToken();
+		tokenList[CharConstants.CARET] = new ExponentiateToken();
+		tokenList[CharConstants.MOD] = new ModToken();
+		tokenList[CharConstants.BANG] = new NegateToken();
 
-		// TODO: What other tokens should be in here?
-		// TODO: Need to create the associated Token classes too.
 
 	}
 }

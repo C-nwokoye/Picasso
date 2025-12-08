@@ -12,17 +12,13 @@ import picasso.parser.tokens.Token;
  * @author Ethan Tai
  * 
  */
-public class StarAnalyzer implements SemanticAnalyzerInterface {
+public class StarAnalyzer extends OperationAnalyzer implements SemanticAnalyzerInterface {
 
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
-		tokens.pop(); // Remove the star token
+		super.generateExpressionTree(tokens);
 		
-		ExpressionTreeNode paramETN1 = SemanticAnalyzer.getInstance().generateExpressionTree(
-				tokens);
-		ExpressionTreeNode paramETN2 = SemanticAnalyzer.getInstance().generateExpressionTree(
-				tokens);
-		return new Times(paramETN1, paramETN2);
+		return new Times(leftTree, rightTree);
 	}
 
 }

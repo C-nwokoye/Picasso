@@ -1,4 +1,8 @@
 +=Plus
 -=Minus
-*=Star
 /=Divide
+=Equal
+*=Star
+^=Exponentiate
+\!=Negate
+%=Mod
