@@ -41,7 +41,7 @@ public class CharTokenFactory {
 		tokenList[CharConstants.EQUAL] = new EqualToken();
 		tokenList[CharConstants.CARET] = new ExponentiateToken();
 		tokenList[CharConstants.MOD] = new ModToken();
-		
+		tokenList[CharConstants.BANG] = new NegateToken();
 
 
 	}

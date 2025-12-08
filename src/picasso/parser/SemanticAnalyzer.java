@@ -126,7 +126,6 @@ public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 	 * Map each operation token to its semantic analyzer
 	 */
 	private void createOperationMappings() {
-
 		// TODO: The following exceptions should probably be propagated up to
 		// the user.
 		Properties opProps = new Properties();
