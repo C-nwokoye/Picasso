@@ -1,5 +1,6 @@
 package picasso.parser.language.expressions;
 
+import picasso.parser.language.CharConstants;
 import picasso.parser.language.ExpressionTreeNode;
 
 public class Times extends BinaryOperator {
@@ -29,6 +30,14 @@ public class Times extends BinaryOperator {
 		double blue = resultA.getBlue() * resultB.getBlue();
 
 		return new RGBColor(red, green, blue);
+	}
+	
+	/**
+	 * Helper method for toString method
+	 */
+	@Override
+	protected char getSign() {
+		return CharConstants.STAR;
 	}
 
 }

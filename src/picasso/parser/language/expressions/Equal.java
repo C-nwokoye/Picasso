@@ -1,5 +1,6 @@
 package picasso.parser.language.expressions;
 
+import picasso.parser.language.CharConstants;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.IdentifierAnalyzer;
 
@@ -17,5 +18,13 @@ public class Equal extends BinaryOperator {
 	public RGBColor evaluate(double x, double y) {
 
 		return new RGBColor(-1,-1,-1);
+	}
+	
+	/**
+	 * Helper method for toString method
+	 */
+	@Override
+	protected char getSign() {
+		return CharConstants.EQUAL;
 	}
 }

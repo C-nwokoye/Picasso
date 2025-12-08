@@ -1,5 +1,6 @@
 package picasso.parser.language.expressions;
 
+import picasso.parser.language.CharConstants;
 import picasso.parser.language.ExpressionTreeNode;
 
 public class Modulo extends BinaryOperator {
@@ -29,5 +30,13 @@ public class Modulo extends BinaryOperator {
 		double blue = resultA.getBlue() % resultB.getBlue();
 
 		return new RGBColor(red, green, blue);
+	}
+	
+	/**
+	 * Helper method for toString method
+	 */
+	@Override
+	protected char getSign() {
+		return CharConstants.MOD;
 	}
 }
