@@ -1,5 +1,6 @@
 package picasso.parser.language.expressions;
 
+import picasso.parser.language.CharConstants;
 import picasso.parser.language.ExpressionTreeNode;
 
 public class Exponentiate extends BinaryOperator {
@@ -29,6 +30,14 @@ public class Exponentiate extends BinaryOperator {
 		double blue = Math.pow(resultA.getBlue(),resultB.getBlue());
 
 		return new RGBColor(red, green, blue);
+	}
+	
+	/**
+	 * Helper method for toString method
+	 */
+	@Override
+	protected char getSign() {
+		return CharConstants.CARET;
 	}
 	
 }

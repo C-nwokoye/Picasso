@@ -4,4 +4,5 @@
 =Equal
 *=Star
 ^=Exponentiate
+\!=Negate
 %=Mod
