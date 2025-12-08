@@ -21,8 +21,7 @@ public class Floor extends UnaryFunction {
 	}
 
 	/**
-	 * Evaluates this expression at the given x,y point by evaluating the floor of
-	 * the function's parameter.
+	 * Evaluates this expression at the given x,y point by evaluating the floor of the function's parameter.
 	 * 
 	 * @return the color from evaluating the floor of the expression's parameter
 	 */
