@@ -7,7 +7,7 @@ import picasso.parser.language.expressions.Tan;
 import picasso.parser.tokens.Token;
 
 /**
- * Handles the parsing of the tan function token in the Picasso language
+ * Handles parsing the tan function
  * 
  * @author UJ Nwokoye
  */

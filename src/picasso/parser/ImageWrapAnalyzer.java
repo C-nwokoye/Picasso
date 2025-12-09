@@ -11,19 +11,11 @@ import picasso.parser.tokens.Token;
  * 
  * @author UJ Nwokoye
  */
-public class ImageWrapAnalyzer implements SemanticAnalyzerInterface {
+public class ImageWrapAnalyzer extends TriArgFunctionAnalyzer {
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
-		tokens.pop(); 
-		// the parameter is the next token(s) on the stack.
-		// But, it needs to be processed
-		ExpressionTreeNode yExp = SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
-		// paramETN1 will be the y expression
-		ExpressionTreeNode xExp = SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
-		// paramETN2 will be the x expression
-		ExpressionTreeNode imgFile = SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
-		// paramETN3 will be the filename
 		
+		super.generateExpressionTree(tokens); // return a null value, used to instantiate imageClip parameters
 		return new ImageWrap(imgFile, xExp, yExp);
 	}
 }

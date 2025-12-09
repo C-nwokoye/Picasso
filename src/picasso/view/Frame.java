@@ -13,11 +13,14 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.OverlayLayout;
+import javax.swing.Timer;
+
 
 import picasso.model.Pixmap;
 import picasso.parser.ParseException;
 import picasso.util.Command;
 import picasso.util.ThreadedCommand;
+import picasso.util.Time;
 // import picasso.util.ThreadedCommand;
 import picasso.view.commands.*;
 
@@ -35,6 +38,10 @@ public class Frame extends JFrame {
 	private JTextField inputField;
 	private Canvas canvas;
 	private JButton evalButton;
+	private Evaluator evaluator = new Evaluator(Frame.this);
+	
+	private Timer timer;
+	private double step = 0.02;
 	
 	private List<String> expressionHistory = new ArrayList<String>();
 	private int historyIndex = -1;
@@ -45,7 +52,7 @@ public class Frame extends JFrame {
 		public void execute(Pixmap picture) {
 		
 			try {
-				new Evaluator(Frame.this).execute(picture);
+				evaluator.execute(picture);
 			}
 			
 			catch (IllegalArgumentException e) {
@@ -57,6 +64,7 @@ public class Frame extends JFrame {
 			}
 			
 			catch (ParseException e) {
+				e.printStackTrace();
 				picture.read("images/bigT.jpg");
 				picture.setSize(canvas.getWidth(), canvas.getHeight());
 				canvas.repaint();
@@ -80,7 +88,7 @@ public class Frame extends JFrame {
 		public void execute(Pixmap picture) {
 		
 			try {
-				new Reader().execute(picture);
+				new Reader(evaluator).execute(picture);
 			}
 			catch (Exception e) {
 				picture.read("images/bigT.jpg");
@@ -90,6 +98,7 @@ public class Frame extends JFrame {
 				"Try Again!\n" +
 				"tERRORy Crews at your service!");
 			}
+		
 			
 		}
 		
@@ -98,6 +107,27 @@ public class Frame extends JFrame {
 	public Frame(Dimension size) {
 		
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
+		
+		
+		//timer t
+		timer = new Timer(300, new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				
+				Time.t = Time.t + step;
+				if (Time.t >= 1) {
+					Time.t = 1;
+					step = -step;
+				}
+				else if (Time.t <= -1) {
+					Time.t = -1;
+					step = -step;
+				}
+				
+				//Time.t = Time.t + step;
+				evalButton.doClick();
+			}
+		});
 	
 		// create GUI components
 		inputField = new JTextField(35);
@@ -114,6 +144,18 @@ public class Frame extends JFrame {
 		commands.add("Open", new ThreadedCommand<Pixmap>(canvas, testOpen));
 		commands.add("Save", new Writer());
 		evalButton = commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, testEval));
+		commands.add("Start", new Command<Pixmap>() {
+			@Override
+			public void execute(Pixmap picture) {
+				timer.start();
+			}
+		});
+		commands.add("Stop", new Command<Pixmap>() {
+			@Override
+			public void execute(Pixmap picture) {
+				timer.stop();
+			}
+		});
 		
 
      	inputField.addActionListener(new ActionListener() {	
