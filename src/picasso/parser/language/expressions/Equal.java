@@ -10,12 +10,15 @@ public class Equal extends BinaryOperator {
 		
 		String name = param1.getName();
 		
+		if (name.equals("x")||name.equals("y")) {
+			throw new IllegalArgumentException("Variable name cannot be x or y");
+		}
+		
 		IdentifierAnalyzer.idToExpression.put(name, param2);
 	}
 
 	@Override
 	public RGBColor evaluate(double x, double y) {
-
 		return new RGBColor(-1,-1,-1);
 	}
 }
