@@ -31,6 +31,7 @@ public class Frame extends JFrame {
 	private JTextField inputField;
 	private Canvas canvas;
 	private JButton evalButton;
+	private Evaluator evaluator = new Evaluator(Frame.this);
 	
 	// Catches thrown exceptions to display to the user, more to be implemented as progression continues
 	Command<Pixmap> testEval = new Command<Pixmap>(){
@@ -38,7 +39,7 @@ public class Frame extends JFrame {
 		public void execute(Pixmap picture) {
 		
 			try {
-				new Evaluator(Frame.this).execute(picture);
+				evaluator.execute(picture);
 			}
 			
 			catch (IllegalArgumentException e) {
@@ -50,6 +51,7 @@ public class Frame extends JFrame {
 			}
 			
 			catch (ParseException e) {
+				e.printStackTrace();
 				picture.read("images/bigT.jpg");
 				picture.setSize(canvas.getWidth(), canvas.getHeight());
 				canvas.repaint();
@@ -73,7 +75,7 @@ public class Frame extends JFrame {
 		public void execute(Pixmap picture) {
 		
 			try {
-				new Reader().execute(picture);
+				new Reader(evaluator).execute(picture);
 			}
 			catch (Exception e) {
 				picture.read("images/bigT.jpg");

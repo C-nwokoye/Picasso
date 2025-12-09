@@ -10,12 +10,16 @@ import picasso.util.FileCommand;
  * @author Robert C Duvall
  */
 public class Reader extends FileCommand<Pixmap> {
+	
+	ExpressionReader expressionReader;
 
 	/**
 	 * Creates a Reader object, which prompts users for image files to open
+	 * @param evaluator 
 	 */
-	public Reader() {
+	public Reader(Evaluator evaluator) {
 		super(JFileChooser.OPEN_DIALOG);
+		expressionReader = new ExpressionReader(evaluator);
 	}
 
 	/**
@@ -27,7 +31,8 @@ public class Reader extends FileCommand<Pixmap> {
 		if (fileName != null) {
 			String fileType = fileName.substring(fileName.length() - 4);
 			if (fileType.equals(".txt") || fileType.equals(".exp")) {
-				ExpressionReader.execute(target, fileName);
+				
+				expressionReader.execute(target, fileName);
 			}
 			else
 				ImageReader.execute(target, fileName);

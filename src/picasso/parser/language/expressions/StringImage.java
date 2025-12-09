@@ -8,7 +8,7 @@ import java.io.FileNotFoundException;
 import picasso.model.Pixmap;
 
 /**
- * Used to represent an image file
+ * Used to represent an image file in the picasso langugae
  * 
  * @author UJ Nwokoye
  */
@@ -36,6 +36,9 @@ public class StringImage extends ExpressionTreeNode {
 		img = new Pixmap(path);
 	}
 	
+	/**
+	 * default constructor which sets the image to a black 300x300 image
+	 */
 	public StringImage() {
 		filename = "";
 		img = new Pixmap(); // default image, 300 x 300 pixels, black
@@ -101,10 +104,5 @@ public class StringImage extends ExpressionTreeNode {
 		
 	}
 	
-//	public static void main(String[] args) { // for testing purposes
-//		System.out.println(conversion(-2,600));
-//		System.out.println(conversion(0,600));
-//
-//	}
 
 }

@@ -3,6 +3,11 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.CharConstants;
 import picasso.parser.language.ExpressionTreeNode;
 
+/**
+ * represents the subtraction operation in the picasso language
+ * 
+ * @author UJ Nwokoye
+ */
 public class Subtraction extends BinaryOperator {
 	
 	/**

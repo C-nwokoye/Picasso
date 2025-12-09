@@ -2,6 +2,11 @@ package picasso.parser.language.expressions;
 
 import picasso.parser.language.ExpressionTreeNode;
 
+/**
+ * represents an operation that takes two arguments in the picasso language
+ * 
+ * @author UJ Nwokoye
+ */
 public abstract class BinaryOperator extends ExpressionTreeNode {
 	
 	ExpressionTreeNode leftTree;

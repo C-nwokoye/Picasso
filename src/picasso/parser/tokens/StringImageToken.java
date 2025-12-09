@@ -1,6 +1,10 @@
 package picasso.parser.tokens;
 
-
+/**
+ * represents an image in picasso
+ * 
+ * @author UJ Nwokoye
+ */
 public class StringImageToken extends Token {
 
 	private String filename;

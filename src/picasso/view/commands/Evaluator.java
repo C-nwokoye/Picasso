@@ -2,10 +2,14 @@ package picasso.view.commands;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.util.HashMap;
+import java.util.Map;
+
 import picasso.view.Frame;
 
 import picasso.model.Pixmap;
 import picasso.parser.ExpressionTreeGenerator;
+import picasso.parser.SemanticAnalyzerInterface;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.*;
 import picasso.util.Command;
@@ -19,6 +23,9 @@ import picasso.util.Command;
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
 	public static final double DOMAIN_MAX = 1;
+	
+	private Map<Integer, String> breedExp = new HashMap<Integer, String>();
+	private int count = 0;
 	
 	private Frame userInput;
 	private String input;
@@ -80,6 +87,10 @@ public class Evaluator implements Command<Pixmap> {
 		} else {
 			usedExpression = input;
 		}
+		
+		count++;
+		breedExp.put(count, usedExpression); // can then call this map when
+		System.out.println(breedExp);
 		
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
 		ExpressionTreeNode expNode = expTreeGen.makeExpression(usedExpression);

@@ -7,7 +7,7 @@ import picasso.parser.language.expressions.Wrap;
 import picasso.parser.tokens.Token;
 
 /**
- * Handles parsing the floor function.
+ * Handles parsing the wrap function.
  * 
  * @author Edison Dokken
  * 

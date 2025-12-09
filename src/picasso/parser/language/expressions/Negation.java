@@ -2,8 +2,11 @@ package picasso.parser.language.expressions;
 
 import picasso.parser.language.ExpressionTreeNode;
 
-
-
+/**
+ * represents the negation operation in the picasso language
+ * 
+ * @author UJ Nwokoye
+ */
 public class Negation extends ExpressionTreeNode { 
 
 	ExpressionTreeNode exp;

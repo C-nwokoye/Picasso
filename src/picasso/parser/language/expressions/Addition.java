@@ -3,6 +3,11 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.CharConstants;
 import picasso.parser.language.ExpressionTreeNode;
 
+/**
+ * represents the addition operation in the picasso language
+ * 
+ * @author UJ Nwokoye
+ */
 public class Addition extends BinaryOperator {
 	/**
 	 * Create an addition expression tree that takes as parameters the two given expressions

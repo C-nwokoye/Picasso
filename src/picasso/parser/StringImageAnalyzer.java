@@ -9,7 +9,7 @@ import picasso.parser.tokens.StringImageToken;
 import picasso.parser.tokens.Token;
 
 /**
- * Handles the parsing of the string image files
+ * Handles parsing string image tokens
  * 
  * @author UJ Nwokoye
  */
