@@ -167,6 +167,10 @@ public class Pixmap {
 			mySize = newSize;
 		}
 	}
+	
+	public void setName(String name) {
+		myFileName = name;
+	}
 
 	/**
 	 * Read the image named by fileName

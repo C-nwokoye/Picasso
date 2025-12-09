@@ -27,6 +27,7 @@ public class ExpressionReader extends Reader {
 			if (input.substring(0, 2).equals("//"))
 				input = reader.readLine();
 			reader.close();
+			target.setName(fileName);
 			Evaluator expression = new Evaluator(input);
 			
 			try {
