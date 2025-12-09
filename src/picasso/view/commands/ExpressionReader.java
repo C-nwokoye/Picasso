@@ -7,11 +7,23 @@ import java.io.IOException;
 import picasso.model.Pixmap;
 import picasso.parser.ParseException;
 
+
+/**
+ * Static method to read expression files
+ * 
+ * @author Edison Dokken
+ *
+ */
 public class ExpressionReader extends Reader {
 	
 	private Evaluator evaluator;
 	
 	public void execute(Pixmap target, String fileName) { // was static
+	/**
+	 * @param Pixmap target
+	 * @param String fileName
+	 */
+	public static void execute(Pixmap target, String fileName) {
 		try {
 			BufferedReader reader = new BufferedReader(new FileReader(fileName));
 			String input = reader.readLine();
@@ -28,7 +40,7 @@ public class ExpressionReader extends Reader {
 			}
 		}
 		catch (IOException e) {
-			throw new ParseException("Could not read expression from file");
+			throw new ParseException(("Could not read expression from file"));
 		}
 	}
 
