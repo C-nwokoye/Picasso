@@ -64,7 +64,12 @@ public class StringImageTests {
 	
 	@Test
 	public void testEquals() {
-		StringImage dupe = new StringImage("foo.jpg");
+		StringImage dupe;
+		try {
+		dupe = new StringImage("foo.jpg");
+		} catch (FileNotFoundException e) {
+			dupe = new StringImage();
+		}
 		assertEquals(dupe, img1);
 		assertEquals(img1, dupe);
 		assertNotEquals(img1, img2);

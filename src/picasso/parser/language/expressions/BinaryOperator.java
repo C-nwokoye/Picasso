@@ -12,10 +12,11 @@ public abstract class BinaryOperator extends ExpressionTreeNode {
 		this.rightTree = param2;
 	}
 	
+	abstract protected char getSign();
+	
 	@Override
 	public String toString() {
-		String classname = this.getClass().getName();
-		return classname.substring(classname.lastIndexOf(".") + 1) + "(" + leftTree + ", " + rightTree + ")";
+		return "" + leftTree + this.getSign() + rightTree;
 	}
 
 	@Override

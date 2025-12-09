@@ -1,5 +1,6 @@
 package picasso.parser;
 
+import java.io.FileNotFoundException;
 import java.util.Stack;
 
 import picasso.parser.language.ExpressionTreeNode;
@@ -17,7 +18,11 @@ public class StringImageAnalyzer implements SemanticAnalyzerInterface {
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
 		
 		StringImageToken filename = (StringImageToken) tokens.pop(); // pops the filename
-		
-		return new StringImage(filename.getFile()); //get filename returns a string
+		try {
+			return new StringImage(filename.getFile());//get filename returns a string
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+			return new StringImage(); // will set the image to be a black image
+		}
 	}
 }
