@@ -3,3 +3,6 @@
 /=Divide
 =Equal
 *=Star
+^=Exponentiate
+\!=Negate
+%=Mod
