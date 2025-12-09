@@ -104,6 +104,7 @@ public class Evaluator implements Command<Pixmap> {
 			expNode = expTreeGen.makeExpression(breed);
 			}
 		} else {
+			breedExp.put(breedExp.size(), breed);
 			expNode = expTreeGen.makeExpression(usedExpression);
 		}
 		
