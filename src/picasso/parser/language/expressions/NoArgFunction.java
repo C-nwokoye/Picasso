@@ -13,7 +13,8 @@ public abstract class NoArgFunction extends ExpressionTreeNode {
 	
 	@Override
 	public String toString() {
-		return this.getClass().getName();
+		String classname = this.getClass().getName();
+		return classname.substring(classname.lastIndexOf(".") + 1) + "()";
 	}
 	
 	@Override
