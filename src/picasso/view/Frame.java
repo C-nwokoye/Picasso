@@ -3,6 +3,9 @@ package picasso.view;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.event.*;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -27,6 +30,7 @@ import picasso.view.commands.*;
  * @author Robert Duvall (rcd@cs.duke.edu)
  * 
  * @author Israel Mikkelson
+ * @author Edison Dokken
  */
 @SuppressWarnings("serial")
 public class Frame extends JFrame {
@@ -36,6 +40,9 @@ public class Frame extends JFrame {
 	private JButton evalButton;
 	private Timer timer;
 	private double step = 0.02;
+	
+	private List<String> expressionHistory = new ArrayList<String>();
+	private int historyIndex = -1;
 	
 	// Catches thrown exceptions to display to the user, more to be implemented as progression continues
 	Command<Pixmap> testEval = new Command<Pixmap>(){
@@ -155,6 +162,34 @@ public class Frame extends JFrame {
 		
 				}
 			});
+     	
+     	//Manages history of expressions in the text bar
+     	inputField.addKeyListener(new KeyListener() {
+     		@Override
+     		public void keyPressed(KeyEvent e) {
+     			int keyCode = e.getKeyCode();
+     			
+     			if ((keyCode == KeyEvent.VK_UP) && (historyIndex > 0)) {
+     				historyIndex -= 1;
+     				inputField.setText(expressionHistory.get(historyIndex));
+     			}
+     			
+     			if ((keyCode == KeyEvent.VK_DOWN) && (historyIndex < expressionHistory.size() - 1)) {
+     				historyIndex += 1;
+     				inputField.setText(expressionHistory.get(historyIndex));
+     			}
+     		}
+     		
+     		@Override
+     		public void keyReleased(KeyEvent e) {
+     			
+     		}
+     		
+     		@Override
+     		public void keyTyped(KeyEvent e) {
+     			
+     		}
+     	});
 		
 		javax.swing.JPanel topBar = new javax.swing.JPanel();
 		// add our container to Frame and show it
@@ -171,6 +206,23 @@ public class Frame extends JFrame {
 	
 	// Getter method
 	public JTextField getInputField() {
+		//Looks for specific history lookup
+		if (inputField.getText().startsWith("$")) {
+			String historyLookup = inputField.getText().substring(1);
+			historyIndex = Integer.parseInt(historyLookup);
+			inputField.setText(expressionHistory.get(historyIndex));
+		}
+		else {
+		
+			expressionHistory.add(inputField.getText());
+		
+			if (expressionHistory.size() -1 != historyIndex)
+				historyIndex = expressionHistory.size() - 1;
+			else
+				historyIndex += 1;
+		}
+
 		return inputField;
+		
 	}
 }
