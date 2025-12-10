@@ -2,6 +2,11 @@ package picasso.parser.language.expressions;
 
 import picasso.parser.language.ExpressionTreeNode;
 
+/**
+ * represents the arc tan function in the picasso langugae
+ * 
+ * @author UJ Nwokoye
+ */
 public class Atan extends UnaryFunction {
 
 	/**

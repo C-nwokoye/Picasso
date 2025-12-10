@@ -1,0 +1,1 @@
+clamp(wrap(clamp(wrap(random() + cos(x) / sin(x-y)) - [.67, 0, 0] - sin(x)) / (y-y) + (x*(tan(y)))))

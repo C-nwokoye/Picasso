@@ -2,10 +2,18 @@ package picasso.view.commands;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Random;
+
 import picasso.view.Frame;
 
 import picasso.model.Pixmap;
 import picasso.parser.ExpressionTreeGenerator;
+import picasso.parser.ParseException;
+import picasso.parser.SemanticAnalyzerInterface;
+import picasso.parser.language.CharConstants;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.*;
 import picasso.util.Command;
@@ -19,6 +27,13 @@ import picasso.util.Command;
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
 	public static final double DOMAIN_MAX = 1;
+	
+	private Map<Integer, String> breedExp = new HashMap<Integer, String>();
+	
+	private final char[] chars = {CharConstants.SLASH, CharConstants.PLUS, 
+			CharConstants.MINUS, CharConstants.MOD, CharConstants.CARET, CharConstants.STAR};
+	Random random = new Random();
+	private int count = 0;
 	
 	private Frame userInput;
 	private String input;
@@ -60,6 +75,13 @@ public class Evaluator implements Command<Pixmap> {
 	public Evaluator(String input) {
 		this.input = input;
 	}
+	
+	/**
+	 * Updates expression to be used by evaluator
+	 */
+	public void setInput(String newInput) {
+		this.input = newInput;
+	}
 
 	/**
 	 * 
@@ -70,31 +92,81 @@ public class Evaluator implements Command<Pixmap> {
 		// generate expression trees from strings, or you can create expression
 		// objects directly (as in the commented statement below).
 
-		//String test = "floor(y)";
-		// String test = "x + y";
-//		String test = "cos(y)"; // can do this
-//		String test = "clamp(y)"; // can do this
 		String usedExpression;
-		if (userInput != null) {
-			usedExpression = userInput.getInputField().getText();
+		String textInput = userInput.getInputField().getText();
+		
+		if (textInput != null && !textInput.isEmpty()) { //check for any text input from user
+			usedExpression = textInput;
+			input = "";
+			
+		} else if (input != null && !input.isEmpty()){ //check for file openings
+			usedExpression = input; 
 		} else {
-			usedExpression = input;
+			usedExpression = "";
 		}
 		
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
-		ExpressionTreeNode expNode = expTreeGen.makeExpression(usedExpression);
+		ExpressionTreeNode expNode;
+		
+		String breed = getBreed(usedExpression, expTreeGen); // the expression resulting from breed
+		
+		if (usedExpression.equals("")){
+			if (breedExp.isEmpty()) {
+				throw new IllegalArgumentException("no past expressions to breed");
+			} else {
+			expNode = expTreeGen.makeExpression(breed);
+			}
+		} else {
+			breedExp.put(breedExp.size(), breed); // adding bred expression to the breedExp map
+			expNode = expTreeGen.makeExpression(usedExpression);
+		}
 		
 		if (expNode == null){
-			throw new IllegalArgumentException("Invalid Expression: " + input);
+
+			breedExp.remove(breedExp.size());
+			throw new IllegalArgumentException("Invalid Expression: " + usedExpression);
+
 		}
+		
 		return expNode;
 		
 
-
-
-		// return new Constant(0); // or this
-		
-		// return new Multiply( new X(), new Y() );
 	}
+	
+	/**
+	 * used to generate a bred expression based off of up to 5 previous expressions (not unique)
+	 * 
+	 * @param usedExpression the expression being added to the dictionary of past expressions
+	 * @return a string expression of past expressions combined
+	 */
+	private String getBreed(String usedExpression, ExpressionTreeGenerator parser) {
+		if (!(usedExpression.equals("") || breedExp.containsValue(usedExpression))) {
+			try {
+				parser.makeExpression(usedExpression);
+				breedExp.put(breedExp.size(), usedExpression); // first key should be 0
+			} catch (ParseException e) {
+				// if expression is invalid, it is dealt with elsewhere
+			}
+		}		
+		if (usedExpression.equals("") && breedExp.isEmpty()) {
+			return "";
+		}
+		
+		int leftExp = random.nextInt(breedExp.size());
+		int rightExp;
+		int op; 
+		StringBuilder sb = new StringBuilder(breedExp.get(leftExp));
+		
+		for(int i=0; i<random.nextInt(5); i++) { // will combine up to 5 expressions
+			rightExp = random.nextInt(breedExp.size());
+			op = random.nextInt(chars.length);
+			sb.append(chars[op]);
+			sb.append(breedExp.get(rightExp));
+		}
+		
+		return sb.toString();
+	}
+	
+	 
 
 }

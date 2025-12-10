@@ -15,6 +15,7 @@ import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.SemanticAnalyzer;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
+import picasso.parser.language.expressions.Addition;
 import picasso.parser.language.expressions.Cos;
 import picasso.parser.language.expressions.RGBColor;
 import picasso.parser.language.expressions.X;
@@ -72,8 +73,8 @@ class CosTests {
 		ExpressionTreeNode e = parser.makeExpression("cos( x )");
 		assertEquals(new Cos(new X()), e);
 
-		//e = parser.makeExpression("cos( x + y )");
-		//assertEquals(new Cos(new Addition(new X(), new Y())), e);
+		e = parser.makeExpression("cos( x + y )");
+		assertEquals(new Cos(new Addition(new X(), new Y())), e);
 	}
 
 	@Test

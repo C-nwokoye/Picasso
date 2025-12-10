@@ -7,27 +7,45 @@ import java.io.IOException;
 import picasso.model.Pixmap;
 import picasso.parser.ParseException;
 
-public class ExpressionReader extends Reader {
+
+/**
+ * Static method to read expression files
+ * 
+ * @author Edison Dokken
+ *
+ */
+public class ExpressionReader {
 	
-	public static void execute(Pixmap target, String fileName) {
+	private Evaluator evaluator;
+	
+	public ExpressionReader(Evaluator evaluator) {
+		this.evaluator = evaluator;
+	}
+	/**
+	 * @param Pixmap target
+	 * @param String fileName
+	 */
+	public void execute(Pixmap target, String fileName) {
 		try {
 			BufferedReader reader = new BufferedReader(new FileReader(fileName));
 			String input = reader.readLine();
 			if (input.substring(0, 2).equals("//"))
 				input = reader.readLine();
 			reader.close();
-			Evaluator expression = new Evaluator(input);
-			
+		
 			try {
-				expression.execute(target);	
+				target.setName(fileName); //allows gui title to change after refresh
+				evaluator.setInput(input);
+				evaluator.execute(target);	
 			}
 			catch (ParseException e) {
 				throw new ParseException("Could not parse, check expression to make sure it's valid");
 			}
 		}
 		catch (IOException e) {
-			throw new ParseException("Could not read expression from file");
+			throw new ParseException(("Could not read expression from file"));
 		}
 	}
+
 
 }

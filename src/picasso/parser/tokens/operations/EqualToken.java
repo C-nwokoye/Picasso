@@ -4,12 +4,9 @@ import picasso.parser.language.CharConstants;
 import picasso.parser.tokens.chars.CharToken;
 
 /**
- * Represents an equal token.
- * 
- * @author Javan Hirwa
+ * represents the equal sign token
  * 
  */
-
 public class EqualToken extends CharToken implements OperationInterface {
 	public EqualToken() {
 		super(CharConstants.EQUAL);

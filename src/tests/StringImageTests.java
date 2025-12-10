@@ -14,9 +14,7 @@ import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.SemanticAnalyzer;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.Addition;
 import picasso.parser.language.expressions.Floor;
-import picasso.parser.language.expressions.Addition;
 import picasso.parser.language.expressions.RGBColor;
 import picasso.parser.language.expressions.StringImage;
 import picasso.parser.language.expressions.X;
@@ -25,7 +23,6 @@ import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
-import picasso.parser.tokens.functions.FloorToken;
 
 public class StringImageTests {
 	
@@ -70,6 +67,7 @@ public class StringImageTests {
 		} catch (FileNotFoundException e) {
 			dupe = new StringImage();
 		}
+		
 		assertEquals(dupe, img1);
 		assertEquals(img1, dupe);
 		assertNotEquals(img1, img2);
@@ -78,6 +76,23 @@ public class StringImageTests {
 		Floor val = new Floor(new X());
 		
 		assertNotEquals(img1, val);
+		
+	}
+	
+	@Test
+	public void testInvalidFile() {
+				
+		assertThrows(FileNotFoundException.class, () -> {
+	        new StringImage("img_does_not_exist.jpg");
+	    });
+		
+		StringImage dne = new StringImage(); // calls default constructor
+		
+		assertEquals(new RGBColor(-1, -1, -1), dne.evaluate(1,1));
+		assertEquals(new RGBColor(-1, -1, -1), dne.evaluate(0,0));
+		assertEquals(new RGBColor(-1, -1, -1), dne.evaluate(-1,-1));
+		assertEquals(new RGBColor(-1, -1, -1), dne.evaluate(1,-1));
+		assertEquals(new RGBColor(-1, -1, -1), dne.evaluate(-1,1));	
 		
 	}
 	

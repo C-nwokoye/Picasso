@@ -3,7 +3,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents the imageClip function token
+ * Represents the imageClip function in the picasso language
  * 
  * @author UJ Nwokoye
  */
