@@ -15,7 +15,6 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Addition;
 import picasso.parser.language.expressions.Ceil;
 import picasso.parser.language.expressions.Exponentiate;
-import picasso.parser.language.expressions.PerlinBW;
 import picasso.parser.language.expressions.PerlinColor;
 import picasso.parser.language.expressions.X;
 import picasso.parser.language.expressions.Y;
@@ -24,7 +23,6 @@ import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.CommaToken;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
-import picasso.parser.tokens.functions.PerlinBWToken;
 import picasso.parser.tokens.functions.PerlinColorToken;
 
 public class PerlinColorTests {
