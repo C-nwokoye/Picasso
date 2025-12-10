@@ -7,7 +7,7 @@ import picasso.parser.language.expressions.Sin;
 import picasso.parser.tokens.Token;
 
 /**
- * Handles the parsing of the ceil function
+ * Handles parsing the sin function
  * 
  * @author UJ Nwokoye
  */

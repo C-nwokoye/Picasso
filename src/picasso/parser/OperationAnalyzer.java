@@ -7,7 +7,7 @@ import picasso.parser.language.expressions.BinaryOperator;
 import picasso.parser.tokens.Token;
 
 /**
- * Abstract class that that operation analyers inherit from
+ * Abstract class parses binary operations
  * 
  * @author UJ Nwokoye
  */

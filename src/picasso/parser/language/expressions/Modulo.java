@@ -3,6 +3,11 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.CharConstants;
 import picasso.parser.language.ExpressionTreeNode;
 
+/**
+ * represents the modulo operation in the picasso language
+ * 
+ * @author UJ Nwokoye
+ */
 public class Modulo extends BinaryOperator {
 	
 	/**

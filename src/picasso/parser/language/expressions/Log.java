@@ -2,6 +2,11 @@ package picasso.parser.language.expressions;
 
 import picasso.parser.language.ExpressionTreeNode;
 
+/**
+ * represents the log function in the picasso language
+ * 
+ * @author UJ Nwokoye
+ */
 public class Log extends UnaryFunction {
 
 	/**

@@ -14,24 +14,29 @@ import picasso.parser.ParseException;
  * @author Edison Dokken
  *
  */
-public class ExpressionReader extends Reader {
+public class ExpressionReader {
 	
+	private Evaluator evaluator;
+	
+	public ExpressionReader(Evaluator evaluator) {
+		this.evaluator = evaluator;
+	}
 	/**
 	 * @param Pixmap target
 	 * @param String fileName
 	 */
-	public static void execute(Pixmap target, String fileName) {
+	public void execute(Pixmap target, String fileName) {
 		try {
 			BufferedReader reader = new BufferedReader(new FileReader(fileName));
 			String input = reader.readLine();
 			if (input.substring(0, 2).equals("//"))
 				input = reader.readLine();
 			reader.close();
-			target.setName(fileName);
-			Evaluator expression = new Evaluator(input);
-			
+		
 			try {
-				expression.execute(target);	
+				target.setName(fileName); //allows gui title to change after refresh
+				evaluator.setInput(input);
+				evaluator.execute(target);	
 			}
 			catch (ParseException e) {
 				throw new ParseException("Could not parse, check expression to make sure it's valid");
@@ -41,5 +46,6 @@ public class ExpressionReader extends Reader {
 			throw new ParseException(("Could not read expression from file"));
 		}
 	}
+
 
 }

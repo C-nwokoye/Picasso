@@ -4,7 +4,7 @@ import picasso.parser.language.CharConstants;
 import picasso.parser.tokens.chars.CharToken;
 
 /**
- * represents the modulo sign token
+ * represents the mod sign token
  * 
  * @author UJ Nwokoye
  */
