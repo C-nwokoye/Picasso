@@ -94,11 +94,12 @@ public class Evaluator implements Command<Pixmap> {
 		String usedExpression;
 		String textInput = userInput.getInputField().getText();
 		
-		if (textInput != null && !textInput.isEmpty()) { //check if file is opened
+		if (textInput != null && !textInput.isEmpty()) { //check for any text input from user
 			usedExpression = textInput;
 			input = "";
-		} else if (input != null && !input.isEmpty()){
-			usedExpression = input; // if file isn't opened use the text box
+			
+		} else if (input != null && !input.isEmpty()){ //check for file openings
+			usedExpression = input; 
 		} else {
 			usedExpression = "";
 		}
@@ -123,7 +124,7 @@ public class Evaluator implements Command<Pixmap> {
 		}
 		
 		if (expNode == null){
-			throw new IllegalArgumentException("Invalid Expression: " + input);
+			throw new IllegalArgumentException("Invalid Expression: " + usedExpression);
 		}
 		return expNode;
 		

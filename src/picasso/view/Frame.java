@@ -49,60 +49,16 @@ public class Frame extends JFrame {
 	Command<Pixmap> testEval = new Command<Pixmap>(){
 		@Override
 		public void execute(Pixmap picture) {
-		
-			try {
-
-				evaluator.execute(picture);
-				canvas.refresh();
-			}
-			
-			catch (IllegalArgumentException e) {
-				picture.read("images/bigT.jpg");
-				picture.setSize(canvas.getWidth(), canvas.getHeight());
-				canvas.repaint();
-				JOptionPane.showMessageDialog(Frame.this, e.getMessage());
-				e.printStackTrace();
-				throw e;
-			}
-			
-			catch (ParseException e) {
-				e.printStackTrace();
-				picture.read("images/bigT.jpg");
-				picture.setSize(canvas.getWidth(), canvas.getHeight());
-				canvas.repaint();
-				JOptionPane.showMessageDialog(Frame.this, e.getMessage());
-				e.printStackTrace();
-				throw e;
-			}
-			
-			
-			catch (RuntimeException e) {
-				e.printStackTrace();
-				throw e;
-			}
+			ErrorHandling.handler(evaluator, picture, canvas, Frame.this);
 		}
 	};
 	
 	Command<Pixmap> testOpen = new Command<Pixmap>(){
 		@Override
 		public void execute(Pixmap picture) {
-		
-			try {
 
-				reader.execute(picture);
-				canvas.refresh();
-
-			}
-			catch (Exception e) {
-				picture.read("images/bigT.jpg");
-				picture.setSize(canvas.getWidth(), canvas.getHeight());
-				canvas.repaint();
-				JOptionPane.showMessageDialog(Frame.this, e.getMessage());
-				e.printStackTrace();
-				throw e;
-			}
-		
-			
+			ErrorHandling.handler(reader, picture, canvas, Frame.this);
+	
 		}
 		
 	};
