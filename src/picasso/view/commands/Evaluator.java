@@ -99,11 +99,11 @@ public class Evaluator implements Command<Pixmap> {
 			usedExpression = userInput.getInputField().getText(); // if file isn't opened use the text box
 		}
 		
-		String breed = getBreed(usedExpression); // the expression resulting from breed
 		
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
 		ExpressionTreeNode expNode;
 		
+		String breed = getBreed(usedExpression); // the expression resulting from breed
 		
 		if (usedExpression.equals("")){
 			if (breed.equals("")) {
@@ -117,8 +117,10 @@ public class Evaluator implements Command<Pixmap> {
 		}
 		
 		if (expNode == null){
+			breedExp.remove(breedExp.size());
 			throw new IllegalArgumentException("Invalid Expression: " + input);
 		}
+		
 		return expNode;
 		
 
@@ -133,7 +135,7 @@ public class Evaluator implements Command<Pixmap> {
 	private String getBreed(String usedExpression) {
 		if (!(usedExpression.equals("") || breedExp.containsValue(usedExpression))) {
 			breedExp.put(breedExp.size(), usedExpression); // first key should be 0
-		}
+		}		
 		if (usedExpression.equals("") && breedExp.isEmpty()) {
 			return "";
 		}
