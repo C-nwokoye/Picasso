@@ -11,6 +11,7 @@ import picasso.view.Frame;
 
 import picasso.model.Pixmap;
 import picasso.parser.ExpressionTreeGenerator;
+import picasso.parser.ParseException;
 import picasso.parser.SemanticAnalyzerInterface;
 import picasso.parser.language.CharConstants;
 import picasso.parser.language.ExpressionTreeNode;
@@ -104,13 +105,10 @@ public class Evaluator implements Command<Pixmap> {
 			usedExpression = "";
 		}
 		
-		
-		
-		String breed = getBreed(usedExpression); // the expression resulting from breed
-		
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
 		ExpressionTreeNode expNode;
 		
+		String breed = getBreed(usedExpression, expTreeGen); // the expression resulting from breed
 		
 		if (usedExpression.equals("")){
 			if (breedExp.isEmpty()) {
@@ -119,13 +117,17 @@ public class Evaluator implements Command<Pixmap> {
 			expNode = expTreeGen.makeExpression(breed);
 			}
 		} else {
-			breedExp.put(breedExp.size(), breed);
+			breedExp.put(breedExp.size(), breed); // adding bred expression to the breedExp map
 			expNode = expTreeGen.makeExpression(usedExpression);
 		}
 		
 		if (expNode == null){
+
+			breedExp.remove(breedExp.size());
 			throw new IllegalArgumentException("Invalid Expression: " + usedExpression);
+
 		}
+		
 		return expNode;
 		
 
@@ -137,13 +139,19 @@ public class Evaluator implements Command<Pixmap> {
 	 * @param usedExpression the expression being added to the dictionary of past expressions
 	 * @return a string expression of past expressions combined
 	 */
-	private String getBreed(String usedExpression) {
+	private String getBreed(String usedExpression, ExpressionTreeGenerator parser) {
 		if (!(usedExpression.equals("") || breedExp.containsValue(usedExpression))) {
-			breedExp.put(breedExp.size(), usedExpression); // first key should be 0
-		}
+			try {
+				parser.makeExpression(usedExpression);
+				breedExp.put(breedExp.size(), usedExpression); // first key should be 0
+			} catch (ParseException e) {
+				// if expression is invalid, it is dealt with elsewhere
+			}
+		}		
 		if (usedExpression.equals("") && breedExp.isEmpty()) {
 			return "";
 		}
+		
 		int leftExp = random.nextInt(breedExp.size());
 		int rightExp;
 		int op; 

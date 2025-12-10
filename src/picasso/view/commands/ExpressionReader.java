@@ -29,22 +29,18 @@ public class ExpressionReader {
 		try {
 			BufferedReader reader = new BufferedReader(new FileReader(fileName));
 			String input = reader.readLine();
-
-			while (input != null) {
-		
-				try {
-					target.setName(fileName); //allows gui title to change after refresh
-					evaluator.setInput(input);
-					evaluator.execute(target);	
-				}
-				catch (ParseException e) {
-					throw new ParseException("Could not parse, check expression to make sure it's valid");
-				}
-				
+			if (input.substring(0, 2).equals("//"))
 				input = reader.readLine();
-			}
-			
 			reader.close();
+		
+			try {
+				target.setName(fileName); //allows gui title to change after refresh
+				evaluator.setInput(input);
+				evaluator.execute(target);	
+			}
+			catch (ParseException e) {
+				throw new ParseException("Could not parse, check expression to make sure it's valid");
+			}
 		}
 		catch (IOException e) {
 			throw new ParseException(("Could not read expression from file"));
