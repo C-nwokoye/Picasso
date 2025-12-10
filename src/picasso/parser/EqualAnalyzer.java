@@ -8,6 +8,13 @@ import picasso.parser.language.expressions.Equal;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.IdentifierToken;
 
+/**
+ * Handles parsing the equal function.
+ * 
+ * @author Javan Hirwa
+ * 
+ */
+
 public class EqualAnalyzer implements SemanticAnalyzerInterface {
 
     @Override
