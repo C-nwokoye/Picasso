@@ -24,11 +24,11 @@ public class Equal extends BinaryOperator {
 		
 		String name = param1.getName();
 		
-		if (name.equals("x")||name.equals("y")) {
+		if (name.equals("x")||name.equals("y")||name.equals("t")) {
 			throw new IllegalArgumentException("Variable name cannot be x or y");
 		}
 		
-		IdentifierAnalyzer.idToExpression.put(name, param2);
+		IdentifierAnalyzer.setVariable(name, param2);
 	}
 	
 	/**

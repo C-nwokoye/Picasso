@@ -30,7 +30,7 @@ public class EqualAnalyzer implements SemanticAnalyzerInterface {
         Token leftToken = tokens.pop();
         
         if (!(leftToken instanceof IdentifierToken)) {
-        	throw new ParseException("Left side must be a variable name" + leftToken);
+        	throw new ParseException("Left side must be a variable name " + leftToken);
         }
         
         IdentifierToken variableName = (IdentifierToken) leftToken;

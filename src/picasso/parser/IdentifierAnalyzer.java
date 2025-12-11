@@ -19,8 +19,13 @@ import picasso.parser.tokens.Token;
  *
  */
 public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
+	
+	/**
+	 * Map of variables
+	 *
+	 */
 
-	public static Map<String, ExpressionTreeNode> idToExpression = new HashMap<String, ExpressionTreeNode>();
+	private static Map<String, ExpressionTreeNode> idToExpression = new HashMap<String, ExpressionTreeNode>();
 
 	static {
 		// We always have x and y defined.
@@ -42,5 +47,25 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 		// Is that an error? Or, could there a valid reason?
 		return new Variable(id);
 	}
+	
+	/**
+	 * Getters/setters for variables
+	 *
+	 */
+	
+	public static void setVariable(String name, ExpressionTreeNode expr) {
+        idToExpression.put(name, expr);
+    }
+	
+	public static ExpressionTreeNode getVariable(String name) {
+        return idToExpression.get(name);
+    }
+	
+	public static void reset() {
+        idToExpression.clear();
+        idToExpression.put("x", new X());
+        idToExpression.put("y", new Y());
+        idToExpression.put("t", new Y());
+    }
 
 }

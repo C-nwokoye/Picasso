@@ -26,7 +26,7 @@ public class Variable extends ExpressionTreeNode {
 
 	@Override
 	public RGBColor evaluate(double x, double y) {
-		ExpressionTreeNode varName = IdentifierAnalyzer.idToExpression.get(name);
+		ExpressionTreeNode varName = IdentifierAnalyzer.getVariable(name);
         
         if (varName == null) {
             throw new ParseException("Undefined variable: '" + name + "'");
