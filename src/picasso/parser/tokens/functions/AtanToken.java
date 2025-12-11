@@ -1,7 +1,7 @@
 package picasso.parser.tokens.functions;
 
 /**
- * Represents the arc tan function token
+ * Represents the atan function token
  * 
  */
 public class AtanToken extends FunctionToken {

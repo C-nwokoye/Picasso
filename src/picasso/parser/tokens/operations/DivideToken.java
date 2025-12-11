@@ -4,7 +4,7 @@ import picasso.parser.language.CharConstants;
 import picasso.parser.tokens.chars.CharToken;
 
 /**
- * Represents the Division sign token
+ * Represents the divide sign token
  * 
  * @author UJ Nwokoye
  */

@@ -3,9 +3,6 @@ package tests;
 import static org.junit.Assert.assertThrows;
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.io.FileNotFoundException;
-import java.util.List;
-
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,18 +11,6 @@ import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.ParseException;
 import picasso.parser.SemanticAnalyzer;
 import picasso.parser.Tokenizer;
-import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.Addition;
-import picasso.parser.language.expressions.Atan;
-import picasso.parser.language.expressions.RGBColor;
-import picasso.parser.language.expressions.StringImage;
-import picasso.parser.language.expressions.X;
-import picasso.parser.language.expressions.Y;
-import picasso.parser.tokens.IdentifierToken;
-import picasso.parser.tokens.Token;
-import picasso.parser.tokens.chars.LeftParenToken;
-import picasso.parser.tokens.chars.RightParenToken;
-import picasso.parser.tokens.functions.AtanToken;
 import picasso.view.commands.Evaluator;
 
 public class BreedTests {

@@ -7,7 +7,7 @@ import picasso.parser.language.expressions.Atan;
 import picasso.parser.tokens.Token;
 
 /**
- * Handles the parsing of the atan function token in the Picasso language
+ * Handles parsing the atan function token in the Picasso language
  * 
  * @author UJ Nwokoye
  */

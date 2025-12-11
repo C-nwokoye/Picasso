@@ -68,7 +68,6 @@ class AbsTest {
 		assertEquals(new RGBColor(0.5, 0.5, 0.5), myTree.evaluate(-0.5, 0));
 	}
 
-	// todo
 	@Test
 	public void absFunctionTests() {
 		ExpressionTreeNode e = parser.makeExpression("abs( x )");
