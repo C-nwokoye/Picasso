@@ -8,6 +8,13 @@ import picasso.parser.language.expressions.Equal;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.IdentifierToken;
 
+/**
+ * Handles parsing the equal function.
+ * 
+ * @author Javan Hirwa
+ * 
+ */
+
 public class EqualAnalyzer implements SemanticAnalyzerInterface {
 
     @Override
@@ -23,7 +30,7 @@ public class EqualAnalyzer implements SemanticAnalyzerInterface {
         Token leftToken = tokens.pop();
         
         if (!(leftToken instanceof IdentifierToken)) {
-        	throw new ParseException("Left side must be a variable name" + leftToken);
+        	throw new ParseException("Left side must be a variable name " + leftToken);
         }
         
         IdentifierToken variableName = (IdentifierToken) leftToken;

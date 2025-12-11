@@ -1,11 +1,13 @@
 package picasso.parser.language.expressions;
 
 import picasso.parser.language.ExpressionTreeNode;
+import picasso.parser.IdentifierAnalyzer;
+import picasso.parser.ParseException;
 
 /**
  * Represents a variable
  * 
- * @author Sara Sprenkle
+ * @author Javan Hirwa
  *
  */
 public class Variable extends ExpressionTreeNode {
@@ -15,12 +17,21 @@ public class Variable extends ExpressionTreeNode {
 	public Variable(String name) {
 		this.name = name;
 	}
+	
+	/**
+	 * Evaluates this expression at the given x,y point.
+	 * 
+	 * @return the color from evaluating the expression. Throws error if the variable is undefined.
+	 */
 
 	@Override
 	public RGBColor evaluate(double x, double y) {
-		// TODO Auto-generated method stub
-		// Should be set to some value using assignment.
-		return null;
+		ExpressionTreeNode varName = IdentifierAnalyzer.getVariable(name);
+        
+        if (varName == null) {
+            throw new ParseException("Undefined variable: '" + name + "'");
+        }
+		return varName.evaluate(x, y);
 	}
 
 	public String getName() {

@@ -180,10 +180,15 @@ public class Pixmap {
 	public void read(String fileName) {
 		try {
 			myFileName = fileName;
+			
 			myImage = ImageIO.read(new File(myFileName));
+			if (myImage == null) {
+				throw new IllegalArgumentException("Unable to load image:\n"  + myFileName + "\n"+"(file is not of the right format)");
+				
+			}
 			mySize = new Dimension(myImage.getWidth(), myImage.getHeight());
 		} catch (IOException e) {
-			e.printStackTrace();
+			throw new IllegalArgumentException("Unable to load image:" + myFileName, e);
 		}
 	}
 

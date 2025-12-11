@@ -40,20 +40,4 @@ public class Random extends NoArgFunction {
 		return blue;
 	}
 
-//	@Override
-//	public boolean equals(Object o) {
-//		if (!super.equals(o)) 
-//			return false;
-//		
-//		if (o instanceof Random) {
-//			Random other = (Random)o;
-//			
-//			RGBColor thisColor = this.evaluate(0, 0);
-//			RGBColor otherColor = other.evaluate(0, 0);
-//			
-//			return thisColor.equals(otherColor);
-//		}
-//		
-//		return false;	
-//	}
 }

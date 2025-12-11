@@ -11,7 +11,9 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.OverlayLayout;
 import javax.swing.Timer;
-
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 
 import picasso.model.Pixmap;
 import picasso.parser.ParseException;
@@ -27,6 +29,7 @@ import picasso.view.commands.*;
  * @author Robert Duvall (rcd@cs.duke.edu)
  * 
  * @author Israel Mikkelson
+ * @author Edison Dokken
  */
 @SuppressWarnings("serial")
 public class Frame extends JFrame {
@@ -38,66 +41,24 @@ public class Frame extends JFrame {
 	private Reader reader = new Reader(evaluator);
 	private Timer timer;
 	private double step = 0.02;
+	private List<String> expressionHistory = new ArrayList<String>();
+	private int historyIndex = -1;
 
 	
 	// Catches thrown exceptions to display to the user, more to be implemented as progression continues
 	Command<Pixmap> testEval = new Command<Pixmap>(){
 		@Override
 		public void execute(Pixmap picture) {
-		
-			try {
-
-				evaluator.execute(picture);
-				canvas.refresh();
-			}
-			
-			catch (IllegalArgumentException e) {
-				picture.read("images/bigT.jpg");
-				picture.setSize(canvas.getWidth(), canvas.getHeight());
-				canvas.repaint();
-				JOptionPane.showMessageDialog(Frame.this, e.getMessage());
-				e.printStackTrace();
-				throw e;
-			}
-			
-			catch (ParseException e) {
-				e.printStackTrace();
-				picture.read("images/bigT.jpg");
-				picture.setSize(canvas.getWidth(), canvas.getHeight());
-				canvas.repaint();
-				JOptionPane.showMessageDialog(Frame.this, e.getMessage());
-				e.printStackTrace();
-				throw e;
-			}
-			
-			
-			catch (RuntimeException e) {
-				e.printStackTrace();
-				throw e;
-			}
+			ErrorHandling.handler(evaluator, picture, canvas, Frame.this);
 		}
 	};
 	
 	Command<Pixmap> testOpen = new Command<Pixmap>(){
 		@Override
 		public void execute(Pixmap picture) {
-		
-			try {
 
-				reader.execute(picture);
-				canvas.refresh();
-
-			}
-			catch (Exception e) {
-				picture.read("images/bigT.jpg");
-				picture.setSize(canvas.getWidth(), canvas.getHeight());
-				canvas.repaint();
-				JOptionPane.showMessageDialog(Frame.this, e.getMessage());
-				e.printStackTrace();
-				throw e;
-			}
-		
-			
+			ErrorHandling.handler(reader, picture, canvas, Frame.this);
+	
 		}
 		
 	};
@@ -164,6 +125,34 @@ public class Frame extends JFrame {
 				}
 			});
 		
+     	//Manages history of expressions in the text bar
+     	inputField.addKeyListener(new KeyListener() {
+     		@Override
+     		public void keyPressed(KeyEvent e) {
+     			int keyCode = e.getKeyCode();
+     			
+     			if ((keyCode == KeyEvent.VK_UP) && (historyIndex > 0)) {
+     				historyIndex -= 1;
+     				inputField.setText(expressionHistory.get(historyIndex));
+     			}
+     			
+     			if ((keyCode == KeyEvent.VK_DOWN) && (historyIndex < expressionHistory.size() - 1)) {
+     				historyIndex += 1;
+     				inputField.setText(expressionHistory.get(historyIndex));
+     			}
+     		}
+     		
+     		@Override
+     		public void keyReleased(KeyEvent e) {
+     			
+     		}
+     		
+     		@Override
+     		public void keyTyped(KeyEvent e) {
+     			
+     		}
+     	});
+     	
 		javax.swing.JPanel topBar = new javax.swing.JPanel();
 		// add our container to Frame and show it
 		getContentPane().add(box, BorderLayout.CENTER);
@@ -178,7 +167,23 @@ public class Frame extends JFrame {
 	}
 	
 	// Getter method
-	public JTextField getInputField() {
-		return inputField;
+		public JTextField getInputField() {
+			//Looks for specific history lookup
+			if (inputField.getText().startsWith("$")) {
+				String historyLookup = inputField.getText().substring(1);
+				historyIndex = Integer.parseInt(historyLookup);
+				inputField.setText(expressionHistory.get(historyIndex));
+			}
+			else {
+			
+				expressionHistory.add(inputField.getText());
+			
+				if (expressionHistory.size() -1 != historyIndex)
+					historyIndex = expressionHistory.size() - 1;
+				else
+					historyIndex += 1;
+			}
+
+			return inputField;
 	}
 }

@@ -92,20 +92,25 @@ public class Evaluator implements Command<Pixmap> {
 		// objects directly (as in the commented statement below).
 
 		String usedExpression;
+		String textInput = userInput.getInputField().getText();
 		
-		if (input != null && !input.isEmpty()) { //check if file is opened
-			usedExpression = input;
+		if (textInput != null && !textInput.isEmpty()) { //check for any text input from user
+			usedExpression = textInput;
+			input = "";
+			
+		} else if (input != null && !input.isEmpty()){ //check for file openings
+			usedExpression = input; 
 		} else {
-			usedExpression = userInput.getInputField().getText(); // if file isn't opened use the text box
+			usedExpression = "";
 		}
-
+		
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
 		ExpressionTreeNode expNode;
 		
 		String breed = getBreed(usedExpression, expTreeGen); // the expression resulting from breed
 		
 		if (usedExpression.equals("")){
-			if (breed.equals("")) {
+			if (breedExp.isEmpty()) {
 				throw new IllegalArgumentException("no past expressions to breed");
 			} else {
 			expNode = expTreeGen.makeExpression(breed);
@@ -116,8 +121,10 @@ public class Evaluator implements Command<Pixmap> {
 		}
 		
 		if (expNode == null){
+
 			breedExp.remove(breedExp.size());
-			throw new IllegalArgumentException("Invalid Expression: " + input);
+			throw new IllegalArgumentException("Invalid Expression: " + usedExpression);
+
 		}
 		
 		return expNode;
