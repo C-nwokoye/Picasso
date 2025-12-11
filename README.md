@@ -26,3 +26,11 @@ To run Picasso, run `picasso.Main`
 ## Code Base History
 
 This code base originated as a project in a course at Duke University.  The professors realized that the code could be designed better and refactored.  This code base has some code leftover from the original version.
+
+## Extensions
+
+### Local Expression History (Edison)
+When creating the expression history, I thought upon how terminals are navigated with the arrow keys.
+I implemented all of this within the frame, where essentially you use the up and down arrows to go through your local expression history.
+You can also use $ followed by a number to access the local history by the expression's index number.
+
