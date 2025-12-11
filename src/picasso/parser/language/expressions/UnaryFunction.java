@@ -14,8 +14,9 @@ public abstract class UnaryFunction extends ExpressionTreeNode {
 	ExpressionTreeNode param;
 
 	/**
+	 * constructs a unary function that takes only one parameter
 	 * 
-	 * @param param
+	 * @param param the parameter passed to the unary function
 	 */
 	public UnaryFunction(ExpressionTreeNode param) {
 		this.param = param;
@@ -57,5 +58,6 @@ public abstract class UnaryFunction extends ExpressionTreeNode {
 		}
 		return true;
 	}
+	
 
 }

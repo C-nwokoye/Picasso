@@ -17,6 +17,7 @@ import picasso.parser.language.expressions.Floor;
 import picasso.parser.language.expressions.Ceil;
 import picasso.parser.language.expressions.Addition;
 import picasso.parser.language.expressions.RGBColor;
+import picasso.parser.language.expressions.Subtraction;
 import picasso.parser.language.expressions.X;
 import picasso.parser.language.expressions.Y;
 import picasso.parser.tokens.IdentifierToken;
@@ -75,7 +76,7 @@ public class PlusTests {
 	}
 	
 	@Test
-	public void floorFunctionTests() {
+	public void plusFunctionTests() {
 		ExpressionTreeNode a = parser.makeExpression("x + y");
 		assertEquals(new Addition(new X(), new Y()), a);
 
@@ -98,10 +99,10 @@ public class PlusTests {
 		assertNotEquals(plus, plusDifferent);
 		assertNotEquals(plusDifferent, plusSame);
 
-		// should have some more tests, e.g., that another unary function doesn't equal
-		// Floor
+		assertNotEquals(plus, new Subtraction(new X(), new Y()));
 	}
 	
+	// some more tests
 	@Test
 	public void testTokenizeBasicFunctionExpression() {
 		String expression = "x+y";

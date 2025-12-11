@@ -1,7 +1,7 @@
 package picasso.parser.tokens.functions;
 
 /**
- * Represents the ceiling function token
+ * Represents the ceil function token
  * 
  */
 public class CeilToken extends FunctionToken {

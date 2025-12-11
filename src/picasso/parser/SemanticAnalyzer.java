@@ -51,9 +51,15 @@ public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 		// that can be read in. Separates business rules/syntax from the code.
 		// OR, is there a better alternative?
 
+
 		// add for constants
 		String tokenName = TOKENS_PACKAGE_NAME + "NumberToken";
 		String parserName = PARSER_PACKAGE + "ConstantAnalyzer";
+		addSemanticAnalyzerMapping(tokenName, parserName);
+		
+		// add for Strings
+		tokenName = TOKENS_PACKAGE_NAME + "StringImageToken";
+		parserName = PARSER_PACKAGE + "StringImageAnalyzer";
 		addSemanticAnalyzerMapping(tokenName, parserName);
 
 		// IdentifierToken --> IdentifierAnalyzer
@@ -120,7 +126,6 @@ public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 	 * Map each operation token to its semantic analyzer
 	 */
 	private void createOperationMappings() {
-
 		// TODO: The following exceptions should probably be propagated up to
 		// the user.
 		Properties opProps = new Properties();

@@ -1,5 +1,6 @@
 package picasso.view;
 
+import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JPanel;
@@ -35,8 +36,9 @@ public class ButtonPanel extends JPanel {
 	 * @param buttonText the text for the button
 	 * @param action     the action associated with the new button
 	 */
-	public void add(String buttonText, final Command<Pixmap> action) {
+	public JButton add(String buttonText, final Command<Pixmap> action) {
 		JButton button = new JButton(buttonText);
+		button.setPreferredSize(new Dimension(60,20));
 		button.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				action.execute(myView.getPixmap());
@@ -44,6 +46,7 @@ public class ButtonPanel extends JPanel {
 			}
 		});
 		add(button);
+		return button;
 	}
 
 	/**

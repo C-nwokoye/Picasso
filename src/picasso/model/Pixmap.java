@@ -35,7 +35,7 @@ import javax.imageio.*;
 public class Pixmap {
 	public static final Dimension DEFAULT_SIZE = new Dimension(300, 300);
 	public static final Color DEFAULT_COLOR = Color.BLACK;
-	public static final String DEFAULT_NAME = "Picasso";
+	public static final String DEFAULT_NAME = "Visionaries";
 
 	private String myFileName;
 	private BufferedImage myImage;
@@ -167,6 +167,10 @@ public class Pixmap {
 			mySize = newSize;
 		}
 	}
+	
+	public void setName(String name) {
+		myFileName = name;
+	}
 
 	/**
 	 * Read the image named by fileName
@@ -176,10 +180,15 @@ public class Pixmap {
 	public void read(String fileName) {
 		try {
 			myFileName = fileName;
+			
 			myImage = ImageIO.read(new File(myFileName));
+			if (myImage == null) {
+				throw new IllegalArgumentException("Unable to load image:\n"  + myFileName + "\n"+"(file is not of the right format)");
+				
+			}
 			mySize = new Dimension(myImage.getWidth(), myImage.getHeight());
 		} catch (IOException e) {
-			e.printStackTrace();
+			throw new IllegalArgumentException("Unable to load image:" + myFileName, e);
 		}
 	}
 
@@ -205,7 +214,7 @@ public class Pixmap {
 		myImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
 		mySize = new Dimension(width, height);
 		for( int i=0; i < width; i++ ) {
-			for(int j=0; j<width; j++ ) {
+			for(int j=0; j<height; j++ ) {
 				setColor(i, j, color);
 			}
 		}
