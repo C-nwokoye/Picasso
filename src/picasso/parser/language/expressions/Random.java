@@ -1,5 +1,10 @@
 package picasso.parser.language.expressions;
 
+/**
+ * represents the random function in Picasso
+ * 
+ * @author UJ Nwokoye
+ */
 public class Random extends NoArgFunction {
 	
 	private boolean initialized = false;

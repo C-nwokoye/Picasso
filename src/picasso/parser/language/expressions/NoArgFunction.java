@@ -2,6 +2,11 @@ package picasso.parser.language.expressions;
 
 import picasso.parser.language.ExpressionTreeNode;
 
+/**
+ * abstract class that represents functions that take no functions in the picasso language
+ * 
+ * @author UJ Nwokoye
+ */
 public abstract class NoArgFunction extends ExpressionTreeNode {
 
 	public NoArgFunction() {

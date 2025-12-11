@@ -4,7 +4,7 @@ import picasso.parser.language.CharConstants;
 import picasso.parser.tokens.chars.CharToken;
 
 /**
- * Represents the Exponentiate sign token
+ * Represents the exponentiate sign token
  * 
  * @author UJ Nwokoye
  */

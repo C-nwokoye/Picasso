@@ -7,7 +7,7 @@ import picasso.parser.language.expressions.Ceil;
 import picasso.parser.tokens.Token;
 
 /**
- * Handles the parsing of the ceil function
+ * Handles parsing the ceil function
  * 
  * @author UJ Nwokoye
  */
