@@ -45,6 +45,24 @@ public class RGBColor extends ExpressionTreeNode {
 		myGreen = toDouble(javaColor.getGreen());
 		myBlue = toDouble(javaColor.getBlue());
 	}
+	
+	/**
+	 * Copy a YCbCr Color object into a Picasso RGBColor object
+	 * 
+	 * @param color the color to convert into a Picasso RGBColor object
+	 */
+	public RGBColor(YCrCbColor color) {
+		
+		double y = (color.getY()+1)/2 * 255;
+		double cr = (color.getCr()+1)/2 * 255;
+		double cb = (color.getCb()+1)/2 * 255;
+				
+		myRed = (1.164 * (y - 16) + 1.596 * (cr - 128))/255 * 2 - 1;
+		myGreen = (1.164 * (y - 16) - 0.813 * (cr - 128) - 0.392 * (cb - 128))/255 * 2 - 1;
+		myBlue = (1.164 * (y - 16) + 2.017 * (cb - 128))/255 * 2 - 1;
+		
+	}
+	
 
 	/**
 	 * Returns the amount of red, between COLOR_MIN and COLOR_MAX
