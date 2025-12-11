@@ -6,7 +6,6 @@ package picasso.parser;
 import java.util.Stack;
 
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.RGBColor;
 import picasso.parser.language.expressions.YCrCbColor;
 import picasso.parser.tokens.YCrCbColorToken;
 import picasso.parser.tokens.Token;
