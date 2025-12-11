@@ -28,12 +28,11 @@ public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
 	public static final double DOMAIN_MAX = 1;
 	
-	private Map<Integer, String> breedExp = new HashMap<Integer, String>();
+	public Map<Integer, String> breedExp = new HashMap<Integer, String>();
 	
 	private final char[] chars = {CharConstants.SLASH, CharConstants.PLUS, 
 			CharConstants.MINUS, CharConstants.MOD, CharConstants.CARET, CharConstants.STAR};
 	Random random = new Random();
-	private int count = 0;
 	
 	private Frame userInput;
 	private String input;
@@ -99,8 +98,7 @@ public class Evaluator implements Command<Pixmap> {
 		} else {
 			usedExpression = userInput.getInputField().getText(); // if file isn't opened use the text box
 		}
-		
-		
+
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
 		ExpressionTreeNode expNode;
 		
@@ -113,8 +111,8 @@ public class Evaluator implements Command<Pixmap> {
 			expNode = expTreeGen.makeExpression(breed);
 			}
 		} else {
-			breedExp.put(breedExp.size(), breed); // adding bred expression to the breedExp map
 			expNode = expTreeGen.makeExpression(usedExpression);
+			breedExp.put(breedExp.size(), breed); // adding bred expression to the breedExp map
 		}
 		
 		if (expNode == null){
@@ -133,14 +131,11 @@ public class Evaluator implements Command<Pixmap> {
 	 * @param usedExpression the expression being added to the dictionary of past expressions
 	 * @return a string expression of past expressions combined
 	 */
-	private String getBreed(String usedExpression, ExpressionTreeGenerator parser) {
+	public String getBreed(String usedExpression, ExpressionTreeGenerator parser) {
 		if (!(usedExpression.equals("") || breedExp.containsValue(usedExpression))) {
-			try {
-				parser.makeExpression(usedExpression);
+			if (parser.makeExpression(usedExpression) != null ){
 				breedExp.put(breedExp.size(), usedExpression); // first key should be 0
-			} catch (ParseException e) {
-				// if expression is invalid, it is dealt with elsewhere
-			}
+			} 
 		}		
 		if (usedExpression.equals("") && breedExp.isEmpty()) {
 			return "";
@@ -159,8 +154,6 @@ public class Evaluator implements Command<Pixmap> {
 		}
 		
 		return sb.toString();
-	}
-	
-	 
+	} 
 
 }

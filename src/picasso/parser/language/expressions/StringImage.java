@@ -1,7 +1,6 @@
 package picasso.parser.language.expressions;
 
 import picasso.parser.language.ExpressionTreeNode;
-
 import java.io.File;
 import java.io.FileNotFoundException;
 
@@ -16,7 +15,7 @@ public class StringImage extends ExpressionTreeNode {
 	
 	Pixmap img;
 	public String filename;
-	private final static String DIRECTORY = "images/"; 
+	private final static String DIRECTORY = "images" + File.separator;
 	private final static int DOMAIN_MAX = 1;
 	private final static int DOMAIN_MIN = -1;
 	
