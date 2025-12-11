@@ -1,8 +1,11 @@
 package tests;
 
 import static org.junit.Assert.*;
-import org.junit.Before;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Test;
+
 import picasso.parser.*;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.*;
@@ -15,10 +18,12 @@ import java.util.List;
 public class EqualTests {
 	
 	private Tokenizer tokenizer = new Tokenizer();
+	private static ExpressionTreeGenerator parser;
 	
-	@Before
+	@BeforeEach
     public void setUp() {
 		IdentifierAnalyzer.reset();
+		
     }
 	
 	@Test
@@ -86,54 +91,23 @@ public class EqualTests {
         undefined.evaluate(0.0, 0.0);
     }
     
-    
-    
-    /**
-     * 
-     * @Test
-    public void testEqualEvaluateReturnsRightSide() {
-        Variable var = new Variable("temp");
-        RGBColor value = new RGBColor(0.2,0.2,0.2);
-        Equal assignment = new Equal(var, value);
-        
-        RGBColor result = assignment.evaluate(0.0, 0.0);
-        assertEquals(0.2, result.getRed(), 0.001);
-        assertEquals(0.2, result.getGreen(), 0.001);
-        assertEquals(0.2, result.getBlue(), 0.001);
-    }
-     * 
-     * @Test
-    public void testVariableEvaluationAfterAssignment() {
-        // Assign x = 0.7
-        Variable xVar = new Variable("x");
-        new Equal(xVar, new RGBColor(0.7));
-        
-        // Evaluate x
-        Variable x = new Variable("x");
-        RGBColor result = x.evaluate(0.0, 0.0);
-        assertEquals(0.7, result.getRed(), 0.001);
-    }
-    
     @Test
-    public void testParseSimpleAssignment() {
-        // This test requires your full parser pipeline
-        String expression = "x = 0.5";
-        List<Token> tokens = tokenizer.parseTokens(expression);
+	public void testEqualFunction() {
+    	// string to expression
+    	parser = new ExpressionTreeGenerator();
+    	
+    	ExpressionTreeNode e = parser.makeExpression("a = -1");
+
+    	assertTrue(e instanceof Equal);
         
-        // Convert to postfix (simplified - you might need actual conversion)
-        // This depends on your infix-to-postfix converter
-        Stack<Token> postfix = new Stack<>();
-        // Add tokens in postfix order: x 0.5 =
-        postfix.push(new EqualToken());
-        postfix.push(new NumberToken(0.5));
-        postfix.push(new IdentifierToken("x"));
+        Equal equalExpr = (Equal) e;
         
-        SemanticAnalyzer analyzer = SemanticAnalyzer.getInstance();
-        ExpressionTreeNode result = analyzer.generateExpressionTree(postfix);
-        
-        assertTrue(result instanceof Equal);
-        Equal equalExpr = (Equal) result;
-        assertEquals("x", ((Variable) equalExpr.getParam1()).getName());
-    }
-     */
+        RGBColor result = equalExpr.evaluate(0.0, 0.0);
+        assertEquals(-1, result.getRed(), 0.001);
+
+        Variable a = new Variable("a");
+        RGBColor aValue = a.evaluate(0.0, 0.0);
+        assertEquals(-1, aValue.getRed(), 0.001);
+	}
+    
 }
