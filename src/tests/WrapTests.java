@@ -86,8 +86,7 @@ public class WrapTests {
 		assertNotEquals(wrapSame, floor);
 		assertNotEquals(wrapDifferent, floor);
 
-		// should have some more tests, e.g., that another unary function doesn't equal
-		// Floor
+
 	}
 	
 	@Test
