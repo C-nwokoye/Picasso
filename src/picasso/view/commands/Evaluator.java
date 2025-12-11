@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
-
+import picasso.parser.IdentifierAnalyzer;
 import picasso.view.Frame;
 
 import picasso.model.Pixmap;
@@ -139,8 +139,8 @@ public class Evaluator implements Command<Pixmap> {
 	 * @return a string expression of past expressions combined
 	 */
 	public String getBreed(String usedExpression, ExpressionTreeGenerator parser) {
-		if (!(usedExpression.equals("") || breedExp.containsValue(usedExpression))) {
-			if (parser.makeExpression(usedExpression) != null ){
+		if (!(usedExpression.equals("") || breedExp.containsValue(usedExpression))) {			
+			if (parser.makeExpression(usedExpression) != null){
 				breedExp.put(breedExp.size(), usedExpression); // first key should be 0
 			} 
 		}		
